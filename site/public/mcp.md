@@ -73,6 +73,22 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**OpenCode — `opencode.json`:**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/"
+      }
+    }
+  }
+}
+```
+
 ### 2. What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that connects AI applications
@@ -264,6 +280,22 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**OpenCode — `opencode.json`:**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/"
+      }
+    }
+  }
+}
+```
+
 ### 6. Configuration Scopes
 
 MCP servers can be configured at different levels—personal, project, or organization-wide.
@@ -315,6 +347,15 @@ MCP servers can be configured at different levels—personal, project, or organi
 
 [Official Gemini CLI documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md)
 
+**OpenCode:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Project | `opencode.json(c) or .opencode/opencode.json(c)` | Project configuration |
+| User | `~/.config/opencode/opencode.json(c)` | All projects for the current user |
+
+[Official OpenCode documentation](https://opencode.ai/docs/mcp-servers/)
+
 ### 7. Check Your Provider Details
 
 | Provider | Implementation | Documented location | Support | Source |
@@ -324,6 +365,7 @@ MCP servers can be configured at different levels—personal, project, or organi
 | Cursor | MCP servers with stdio, SSE, and Streamable HTTP transports | .cursor/mcp.json, ~/.cursor/mcp.json | full | [Provider documentation](https://cursor.com/docs/context/mcp) |
 | OpenAI Codex | MCP servers with stdio and Streamable HTTP transports | ~/.codex/config.toml, .codex/config.toml | full | [Provider documentation](https://developers.openai.com/codex/extend/mcp) |
 | Gemini CLI | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | .gemini/settings.json, ~/.gemini/settings.json | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
+| OpenCode | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | mcp.servers in opencode.json(c) | full | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
 
 ### 8. Security Considerations
 

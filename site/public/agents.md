@@ -41,6 +41,7 @@ Give your agent the commands and conventions it needs for the repository:
 | Cursor | Project instructions file | AGENTS.md | [Provider documentation](https://cursor.com/docs/context/rules) |
 | OpenAI Codex | Project AGENTS.md file with hierarchical loading | AGENTS.md, AGENTS.override.md | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
 | Gemini CLI | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | GEMINI.md; context.fileName in .gemini/settings.json | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+| OpenCode | AGENTS.md supplies persistent project guidance. Configured instruction files load after discovered AGENTS.md files. | AGENTS.md; instructions in opencode.json(c) | [Provider documentation](https://opencode.ai/docs/instructions/) |
 
 ### 2. What Agent Instructions Do
 
@@ -122,6 +123,7 @@ Keep personal preferences separate from the project instructions shared with you
 | Cursor | User-level settings and preferences | User Rules (global to your Cursor environment; not stored on the file system) | [Provider documentation](https://cursor.com/docs/skills) |
 | OpenAI Codex | User-level AGENTS.md with override precedence | ~/.codex/AGENTS.md, ~/.codex/AGENTS.override.md | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
 | Gemini CLI | User context supplies default instructions across projects and is loaded before workspace context. | ~/.gemini/GEMINI.md | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+| OpenCode | Global AGENTS.md supplies guidance across projects and loads before project AGENTS.md files. | ~/.config/opencode/AGENTS.md | [Provider documentation](https://opencode.ai/docs/instructions/) |
 
 **Recommendation:** If your assistants support `AGENTS.md`, start there for shared team instructions.
 Add provider-specific files only when you need unique capabilities such as Claude imports,

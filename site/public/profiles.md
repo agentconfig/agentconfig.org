@@ -265,3 +265,55 @@ Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 c
 |-----------|---------|-----------------|----------|--------|
 | Verification / Evals | full | An AfterAgent command hook can check the final response and trigger a retry if required content is missing. | `hooks.AfterAgent in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 
+## OpenCode
+
+Coverage: 13 primitives tracked — 11 full, 1 partial, 1 DIY/manual. 13 of 13 cited to provider documentation.
+
+### Instructions
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Persistent Instructions | full | AGENTS.md supplies persistent project guidance. Configured instruction files load after discovered AGENTS.md files. | `AGENTS.md; instructions in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| User Scope Instructions | full | Global AGENTS.md supplies guidance across projects and loads before project AGENTS.md files. | `~/.config/opencode/AGENTS.md` | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| Directory / Path Scope Instructions | full | Reading a file or listing a directory below the workspace discovers nested AGENTS.md files between that target and the workspace. | `subdir/AGENTS.md` | [Provider documentation](https://opencode.ai/docs/instructions/) |
+
+### Procedures
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Skills / Workflows | full | Reusable skills discovered from Markdown. The skill tool loads the body by ID when needed. | `.opencode/skills/<id>/SKILL.md; user: ~/.config/opencode/skills/<id>/SKILL.md` | [Provider documentation](https://opencode.ai/docs/skills/) |
+| Slash Commands | full | Markdown prompt templates become reusable slash commands. Commands can also be defined in JSON or JSONC. | `.opencode/commands/<name>.md, ~/.config/opencode/commands/<name>.md; commands in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/commands/) |
+
+### Tools & Context
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Tool Integrations (MCP) | full | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | `mcp.servers in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
+
+### Delegation
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Agent Mode | full | Build is the default coding agent. Set default_agent to choose a different primary agent for sessions without a selection. | `default_agent in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/agents/) |
+| Custom Agents | full | Markdown agents define a system prompt in the body and can set a mode, model, and permissions in frontmatter. | `.opencode/agents/<name>.md, ~/.config/opencode/agents/<name>.md; agents in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/agents/) |
+
+### Control & Approval
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Permissions & Guardrails | full | Ordered rules allow, deny, or ask for approval based on the action and resource. The last matching rule wins. | `permissions in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/permissions/) |
+| Lifecycle Hooks | full | OpenCode plugins can provide lifecycle hooks. | `.opencode/plugins/, ~/.config/opencode/plugins/; plugins in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/plugins/) |
+| Runtime Sandbox | partial | Rules can restrict shell commands and access to external directories, but shell commands run with the host user’s filesystem, process, and network authority. | `shell and external_directory rules in permissions in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/permissions/) |
+
+### Distribution
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Configuration Distribution | full | Configure npm or Git packages and local plugin directories. Exact package versions and full Git commit hashes pin a revision. | `plugins in opencode.json(c)` | [Provider documentation](https://opencode.ai/docs/plugins/) |
+
+### Verification & Observability
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Verification / Evals | diy | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | [Provider documentation](https://opencode.ai/docs/instructions/) |
+
