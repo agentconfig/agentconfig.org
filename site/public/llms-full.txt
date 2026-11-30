@@ -437,10 +437,10 @@ Checks that validate AI outputs before shipping.
 
 | Provider | Implementation | Location | Support | Source |
 |----------|---------------|----------|---------|--------|
-| GitHub Copilot | Run tests/lint via terminal tools | `Copilot cloud agent Bash tool` | full | [Provider documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall) |
+| GitHub Copilot | An agentStop command hook can return decision: "block" when the main agent finishes a turn to force another turn. | `.github/hooks/*.json (personal CLI default on macOS and Linux: ~/.copilot/hooks/*.json)` | full | [Provider documentation](https://docs.github.com/en/copilot/reference/hooks-reference) |
 | Claude Code | Run tests/lint via Bash tool with hooks | `Bash tool + hooks` | full | [Provider documentation](https://code.claude.com/docs/en/hooks) |
-| Cursor | Integrated terminal for test execution | `Cursor Editor integrated terminal` | full | — |
-| OpenAI Codex | Shell tool for running tests/lint in agent mode | `Codex CLI` | full | [Provider documentation](https://developers.openai.com/codex/cli) |
+| Cursor | A stop hook can return followup_message when the agent finishes to send it another message and keep it working. | `.cursor/hooks.json` | full | [Provider documentation](https://cursor.com/docs/hooks) |
+| OpenAI Codex | A Stop hook can tell Codex to continue the turn. | `.codex/hooks.json (trusted project); user default on macOS and Linux: ~/.codex/hooks.json; or inline under [hooks] in config.toml` | full | [Provider documentation](https://learn.chatgpt.com/docs/hooks) |
 | gemini | An AfterAgent command hook can check the final response and trigger a retry if required content is missing. | `hooks.AfterAgent in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 | opencode | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | diy | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | junie | An Early Access Stop hook can run checks and block submission. It does not run for chat-type tasks, and the hooks guide does not describe a dedicated eval runner. | `hooks.Stop in ~/.junie/config.json or a file passed with --config-location` | partial | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
@@ -468,7 +468,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 | Lifecycle Hooks | ✓ Lifecycle hooks for Copilot CLI and cloud agent | ✓ Lifecycle hooks configured in shared project settings | ✓ Session, execution, and file operation hooks | ✓ Lifecycle hooks (session, subagent, prompt, tool, compaction events) via hooks.json or config.toml |
 | Runtime Sandbox | ◐ Policy and execution constraints in agent runtime and org settings | ✓ Sandboxing and command allow/deny controls | ✓ Run modes with sandboxing, plus allow/deny permissions | ✓ Sandbox modes plus approval policies |
 | Configuration Distribution | ✓ Plugins and marketplaces with Agent Plugins support | ✓ Plugins and marketplaces with user, project, and local installation scopes | ✓ Agent Plugins and Cursor Plugins installed from marketplaces | ✓ Plugins and repo or personal marketplace sources shared with ChatGPT |
-| Verification / Evals | ✓ Run tests/lint via terminal tools | ✓ Run tests/lint via Bash tool with hooks | ✓ Integrated terminal for test execution | ✓ Shell tool for running tests/lint in agent mode |
+| Verification / Evals | ✓ An agentStop command hook can return decision: "block" when the main agent finishes a turn to force another turn. | ✓ Run tests/lint via Bash tool with hooks | ✓ A stop hook can return followup_message when the agent finishes to send it another message and keep it working. | ✓ A Stop hook can tell Codex to continue the turn. |
 
 ### Config File Locations
 
@@ -485,7 +485,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 - Lifecycle Hooks: `.github/hooks/*.json, ~/.copilot/hooks/*.json`
 - Runtime Sandbox: `Organization or repository Settings > Copilot > Internet access`
 - Configuration Distribution: `copilot plugin ..., /plugin`
-- Verification / Evals: `Copilot cloud agent Bash tool`
+- Verification / Evals: `.github/hooks/*.json (personal CLI default on macOS and Linux: ~/.copilot/hooks/*.json)`
 
 **Claude Code:**
 - Agent Mode: `Claude Code`
@@ -515,7 +515,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 - Lifecycle Hooks: `.cursor/hooks.json`
 - Runtime Sandbox: `Settings > Agents > Approvals & Execution, permissions.json, sandbox.json`
 - Configuration Distribution: `Customize -> Plugins`
-- Verification / Evals: `Cursor Editor integrated terminal`
+- Verification / Evals: `.cursor/hooks.json`
 
 **OpenAI Codex:**
 - Agent Mode: `Codex CLI`
@@ -530,7 +530,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 - Lifecycle Hooks: `~/.codex/hooks.json, .codex/hooks.json, ~/.codex/config.toml, .codex/config.toml`
 - Runtime Sandbox: `~/.codex/config.toml, .codex/config.toml, requirements.toml`
 - Configuration Distribution: `codex plugin marketplace ..., .agents/plugins/marketplace.json`
-- Verification / Evals: `Codex CLI`
+- Verification / Evals: `.codex/hooks.json (trusted project); user default on macOS and Linux: ~/.codex/hooks.json; or inline under [hooks] in config.toml`
 
 ---
 
@@ -3070,7 +3070,7 @@ Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Verification / Evals | full | Run tests/lint via terminal tools | `Copilot cloud agent Bash tool` | [Provider documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall) |
+| Verification / Evals | full | An agentStop command hook can return decision: "block" when the main agent finishes a turn to force another turn. | `.github/hooks/*.json (personal CLI default on macOS and Linux: ~/.copilot/hooks/*.json)` | [Provider documentation](https://docs.github.com/en/copilot/reference/hooks-reference) |
 
 ## Claude Code
 
@@ -3126,7 +3126,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 c
 
 ## Cursor
 
-Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 11 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 12 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -3174,7 +3174,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 11 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Verification / Evals | full | Integrated terminal for test execution | `Cursor Editor integrated terminal` | — |
+| Verification / Evals | full | A stop hook can return followup_message when the agent finishes to send it another message and keep it working. | `.cursor/hooks.json` | [Provider documentation](https://cursor.com/docs/hooks) |
 
 ## OpenAI Codex
 
@@ -3226,7 +3226,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Verification / Evals | full | Shell tool for running tests/lint in agent mode | `Codex CLI` | [Provider documentation](https://developers.openai.com/codex/cli) |
+| Verification / Evals | full | A Stop hook can tell Codex to continue the turn. | `.codex/hooks.json (trusted project); user default on macOS and Linux: ~/.codex/hooks.json; or inline under [hooks] in config.toml` | [Provider documentation](https://learn.chatgpt.com/docs/hooks) |
 
 ## Gemini CLI
 

@@ -55,7 +55,7 @@ Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Verification / Evals | full | Run tests/lint via terminal tools | `Copilot cloud agent Bash tool` | [Provider documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall) |
+| Verification / Evals | full | An agentStop command hook can return decision: "block" when the main agent finishes a turn to force another turn. | `.github/hooks/*.json (personal CLI default on macOS and Linux: ~/.copilot/hooks/*.json)` | [Provider documentation](https://docs.github.com/en/copilot/reference/hooks-reference) |
 
 ## Claude Code
 
@@ -111,7 +111,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 c
 
 ## Cursor
 
-Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 11 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 12 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -159,7 +159,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 11 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Verification / Evals | full | Integrated terminal for test execution | `Cursor Editor integrated terminal` | — |
+| Verification / Evals | full | A stop hook can return followup_message when the agent finishes to send it another message and keep it working. | `.cursor/hooks.json` | [Provider documentation](https://cursor.com/docs/hooks) |
 
 ## OpenAI Codex
 
@@ -211,7 +211,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Verification / Evals | full | Shell tool for running tests/lint in agent mode | `Codex CLI` | [Provider documentation](https://developers.openai.com/codex/cli) |
+| Verification / Evals | full | A Stop hook can tell Codex to continue the turn. | `.codex/hooks.json (trusted project); user default on macOS and Linux: ~/.codex/hooks.json; or inline under [hooks] in config.toml` | [Provider documentation](https://learn.chatgpt.com/docs/hooks) |
 
 ## Gemini CLI
 
