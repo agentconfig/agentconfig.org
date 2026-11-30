@@ -7,7 +7,7 @@ import {
   writeProviderSelection,
 } from '@/lib/providerSelection'
 
-export type ProviderTone = 'copilot' | 'claude' | 'cursor' | 'codex' | 'gemini' | 'opencode'
+export type ProviderTone = 'copilot' | 'claude' | 'cursor' | 'codex' | 'gemini' | 'opencode' | 'junie'
 
 export interface ProviderTab {
   readonly id: string
@@ -48,6 +48,10 @@ const toneClasses: Record<ProviderTone, { active: string; panel: string }> = {
   opencode: {
     active: 'border-rose-500 bg-rose-100 text-rose-950 dark:border-rose-400 dark:bg-rose-950/50 dark:text-rose-100',
     panel: 'border-rose-200 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/20',
+  },
+  junie: {
+    active: 'border-fuchsia-500 bg-fuchsia-100 text-fuchsia-950 dark:border-fuchsia-400 dark:bg-fuchsia-950/50 dark:text-fuchsia-100',
+    panel: 'border-fuchsia-200 bg-fuchsia-50/70 dark:border-fuchsia-900 dark:bg-fuchsia-950/20',
   },
 }
 

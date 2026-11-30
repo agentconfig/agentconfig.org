@@ -54,6 +54,7 @@ export const comparisonData: ComparisonRow[] = primitives.map((primitive) => ({
   codex: buildProviderSupport(primitive.id, 'codex'),
   gemini: buildProviderSupport(primitive.id, 'gemini'),
   opencode: buildProviderSupport(primitive.id, 'opencode'),
+  junie: buildProviderSupport(primitive.id, 'junie'),
 }))
 
 export const supportLevelLabels: Record<SupportLevel, string> = {

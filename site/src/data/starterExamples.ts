@@ -57,6 +57,11 @@ Add only Claude-specific guidance here.`,
     language: 'markdown',
     code: sharedAgentsExample,
   },
+  junie: {
+    filename: 'AGENTS.md',
+    language: 'markdown',
+    code: sharedAgentsExample,
+  },
 } satisfies Record<Provider, StarterExample>
 
 const sharedSkillExample = `---
@@ -99,6 +104,11 @@ export const skillStarterExamples = {
   },
   opencode: {
     filename: '.opencode/skills/explain-failure/SKILL.md',
+    language: 'markdown',
+    code: sharedSkillExample,
+  },
+  junie: {
+    filename: '.junie/skills/explain-failure/SKILL.md',
     language: 'markdown',
     code: sharedSkillExample,
   },
@@ -162,6 +172,17 @@ url = "https://api.githubcopilot.com/mcp/"`,
         "type": "remote",
         "url": "https://api.githubcopilot.com/mcp/"
       }
+    }
+  }
+}`,
+  },
+  junie: {
+    filename: '.junie/mcp/mcp.json',
+    language: 'json',
+    code: `{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
     }
   }
 }`,
