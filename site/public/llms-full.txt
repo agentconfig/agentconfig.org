@@ -67,6 +67,7 @@ A durable set of norms that define "good" for your project.
 | OpenAI Codex | Project AGENTS.md file with hierarchical loading | `AGENTS.md, AGENTS.override.md` | full | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
 | gemini | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | `GEMINI.md; context.fileName in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | opencode | AGENTS.md supplies persistent project guidance. Configured instruction files load after discovered AGENTS.md files. | `AGENTS.md; instructions in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| junie | Junie CLI checks .junie/AGENTS.md first, then root AGENTS.md together with .junie/playbook.md and .junie/rules/*.md if present, then the legacy guidelines locations. | `.junie/AGENTS.md or root AGENTS.md (legacy: .junie/guidelines.md or .junie/guidelines/)` | full | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
 
 ---
 
@@ -95,6 +96,7 @@ User-level preferences that apply across all projects.
 | OpenAI Codex | User-level AGENTS.md with override precedence | `~/.codex/AGENTS.md, ~/.codex/AGENTS.override.md` | full | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
 | gemini | User context supplies default instructions across projects and is loaded before workspace context. | `~/.gemini/GEMINI.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | opencode | Global AGENTS.md supplies guidance across projects and loads before project AGENTS.md files. | `~/.config/opencode/AGENTS.md` | full | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| junie | Junie CLI applies global guidelines across projects. Project guidelines take precedence on conflicts, and identical global and project content is used only once. | `~/.junie/AGENTS.md` | full | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
 
 ---
 
@@ -123,6 +125,7 @@ Instructions that apply only to specific file paths.
 | OpenAI Codex | Nested AGENTS.md files with hierarchical merge | `subdir/AGENTS.md, subdir/AGENTS.override.md` | full | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
 | gemini | When a tool accesses a file or directory, the CLI scans its directory and ancestors up to a trusted root for context files. | `subdir/GEMINI.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | opencode | Reading a file or listing a directory below the workspace discovers nested AGENTS.md files between that target and the workspace. | `subdir/AGENTS.md` | full | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| junie | No dedicated directory- or path-scoped instructions are documented. Junie CLI combines .junie/rules/*.md with root AGENTS.md as project guidance, not as rules matched to individual paths. | `No documented path-scoped location` | diy | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
 
 ---
 
@@ -153,6 +156,7 @@ Reusable multi-step procedures for common tasks.
 | OpenAI Codex | Skill modules following agentskills.io specification | `.agents/skills/<name>/SKILL.md (repo scope, up to repo root); personal: ~/.agents/skills; admin: /etc/codex/skills` | full | [Provider documentation](https://developers.openai.com/codex/build-skills) |
 | gemini | On-demand Agent Skills. Workspace skills take precedence over user skills; within either tier, the .agents alias wins for matching names. | `.gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 | opencode | Reusable skills discovered from Markdown. The skill tool loads the body by ID when needed. | `.opencode/skills/<id>/SKILL.md; user: ~/.config/opencode/skills/<id>/SKILL.md` | full | [Provider documentation](https://opencode.ai/docs/skills/) |
+| junie | Junie CLI loads relevant skills on demand. You can also invoke an enabled skill with /<skill-name> or reference it with $<skill-name>. | `.junie/skills/<name>/SKILL.md; user: ~/.junie/skills/<name>/SKILL.md; also .agents/skills/ in trusted projects and ~/.agents/skills/` | full | [Provider documentation](https://www.jetbrains.com/help/junie/agent-skills.html) |
 
 ---
 
@@ -181,6 +185,7 @@ Repeatable prompts invoked via / commands.
 | OpenAI Codex | Built-in / commands for session control | `Codex CLI /permissions command` | full | [Provider documentation](https://developers.openai.com/codex/cli) |
 | gemini | TOML custom commands save reusable prompts. Project commands override user commands with the same name. | `.gemini/commands/*.toml, ~/.gemini/commands/*.toml` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/custom-commands.md) |
 | opencode | Markdown prompt templates become reusable slash commands. Commands can also be defined in JSON or JSONC. | `.opencode/commands/<name>.md, ~/.config/opencode/commands/<name>.md; commands in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/commands/) |
+| junie | Markdown prompt files define reusable Junie CLI slash commands with optional YAML frontmatter and named arguments. | `.junie/commands/<name>.md; user: ~/.junie/commands/<name>.md` | full | [Provider documentation](https://www.jetbrains.com/help/junie/custom-slash-commands.html) |
 
 ---
 
@@ -211,6 +216,7 @@ External tools for retrieving facts and taking actions.
 | OpenAI Codex | MCP servers with stdio and Streamable HTTP transports | `~/.codex/config.toml, .codex/config.toml` | full | [Provider documentation](https://developers.openai.com/codex/extend/mcp) |
 | gemini | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | `.gemini/settings.json, ~/.gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | opencode | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | `mcp.servers in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
+| junie | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | `.junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json` | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
 
 ---
 
@@ -241,6 +247,7 @@ Multi-step execution with planning and tool use.
 | OpenAI Codex | Agentic coding with multi-step execution | `Codex CLI` | full | [Provider documentation](https://developers.openai.com/codex/cli) |
 | gemini | The main agent can delegate matching tasks to specialized subagents exposed as tools. | `Gemini CLI session` | partial | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
 | opencode | Build is the default coding agent. Set default_agent to choose a different primary agent for sessions without a selection. | `default_agent in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/agents/) |
+| junie | Junie CLI can delegate matching tasks to subagents. To run a custom agent as the main agent for regular prompts, use --agent, which locks the session to Classic mode. | `Junie CLI --agent <name>` | partial | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-subagents.html) |
 
 ---
 
@@ -269,6 +276,7 @@ Specialized agent personas with specific roles and permissions.
 | OpenAI Codex | Subagent definitions with model selection and delegation | `.codex/agents/*.toml, ~/.codex/agents/*.toml` | full | [Provider documentation](https://developers.openai.com/codex/agent-configuration/subagents) |
 | gemini | Custom subagents use Markdown with YAML frontmatter to set their role, model, and tool access. | `.gemini/agents/*.md, ~/.gemini/agents/*.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
 | opencode | Markdown agents define a system prompt in the body and can set a mode, model, and permissions in frontmatter. | `.opencode/agents/<name>.md, ~/.config/opencode/agents/<name>.md; agents in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/agents/) |
+| junie | Junie CLI delegates matching tasks to Markdown subagents. The body defines the prompt, and optional YAML frontmatter can configure model and tool access. | `.junie/agents/*.md or .agents/*.md; user: ~/.junie/agents/*.md or ~/.agents/*.md` | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-subagents.html) |
 
 ---
 
@@ -299,6 +307,7 @@ Explicit constraints on what the AI can do.
 | OpenAI Codex | Sandbox modes, approval policies, and admin-enforced requirements | `~/.codex/config.toml, .codex/config.toml, requirements.toml` | full | [Provider documentation](https://developers.openai.com/codex/config-file/config-reference) |
 | gemini | A BeforeTool command hook can deny a tool call and return a reason. | `hooks in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 | opencode | Ordered rules allow, deny, or ask for approval based on the action and resource. The last matching rule wins. | `permissions in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/permissions/) |
+| junie | Use root .aiignore to restrict access to files and folders. The IDE plugin Action Allowlist exempts configured sensitive actions from approval; its MCP rule applies to all MCP tools, not selected tools. | `.aiignore; IDE plugin Action Allowlist` | full | [Provider documentation](https://www.jetbrains.com/help/junie/action-allowlist.html) |
 
 ---
 
@@ -327,6 +336,7 @@ Code that runs before/after AI tool execution.
 | OpenAI Codex | Lifecycle hooks (session, subagent, prompt, tool, compaction events) via hooks.json or config.toml | `~/.codex/hooks.json, .codex/hooks.json, ~/.codex/config.toml, .codex/config.toml` | full | [Provider documentation](https://developers.openai.com/codex/hooks) |
 | gemini | Command hooks run on events such as SessionStart, BeforeTool, and AfterAgent. | `hooks in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 | opencode | OpenCode plugins can provide lifecycle hooks. | `.opencode/plugins/, ~/.config/opencode/plugins/; plugins in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/plugins/) |
+| junie | Early Access CLI hooks can run commands at lifecycle events. Project-local hooks are ignored by default; pass the file explicitly to enable them. | `hooks in ~/.junie/config.json or a file passed with --config-location; installed extension: hooks/hooks.json` | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
 
 ---
 
@@ -355,6 +365,7 @@ Execution boundaries that constrain what agent actions can do.
 | OpenAI Codex | Sandbox modes plus approval policies | `~/.codex/config.toml, .codex/config.toml, requirements.toml` | full | [Provider documentation](https://developers.openai.com/codex/config-file/config-reference) |
 | gemini | The tools.sandbox setting is evaluated before .env files are loaded. | `tools.sandbox in settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | opencode | Rules can restrict shell commands and access to external directories, but shell commands run with the host user’s filesystem, process, and network authority. | `shell and external_directory rules in permissions in opencode.json(c)` | partial | [Provider documentation](https://opencode.ai/docs/permissions/) |
+| junie | In untrusted projects, Junie CLI starts user-scope local MCP servers from an isolated directory or Junie Home outside the project. This documents a working-directory boundary, not a general filesystem or network sandbox. | `User-scope local servers in ~/.junie/mcp/mcp.json` | partial | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
 
 ---
 
@@ -389,6 +400,7 @@ How shared agent configuration is packaged, installed, and governed.
 | OpenAI Codex | Plugins and repo or personal marketplace sources shared with ChatGPT | `codex plugin marketplace ..., .agents/plugins/marketplace.json` | full | [Provider documentation](https://developers.openai.com/plugins/build/plugins) |
 | gemini | Installable extensions bundle prompts, MCP servers, custom commands, themes, hooks, subagents, and skills. | `gemini extensions install (GitHub repository or local path)` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/index.md) |
 | opencode | Configure npm or Git packages and local plugin directories. Exact package versions and full Git commit hashes pin a revision. | `plugins in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/plugins/) |
+| junie | Junie CLI extensions bundle skills, MCP servers, subagents, slash commands, guidelines, and hooks. Install them from marketplaces at project or user scope. | `/extensions; .junie/extensions.json or ~/.junie/extensions/extensions.json` | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-extensions.html) |
 
 ---
 
@@ -419,6 +431,7 @@ Checks that validate AI outputs before shipping.
 | OpenAI Codex | Shell tool for running tests/lint in agent mode | `Codex CLI` | full | [Provider documentation](https://developers.openai.com/codex/cli) |
 | gemini | An AfterAgent command hook can check the final response and trigger a retry if required content is missing. | `hooks.AfterAgent in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 | opencode | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | diy | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| junie | An Early Access Stop hook can run checks and block submission. It does not run for chat-type tasks, and the hooks guide does not describe a dedicated eval runner. | `hooks.Stop in ~/.junie/config.json or a file passed with --config-location` | partial | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
 
 ---
 
@@ -569,6 +582,7 @@ description: Explain a failing test and suggest the smallest fix. Use when a tes
 | OpenAI Codex | .agents/skills/<name>/SKILL.md (repo scope, up to repo root); personal: ~/.agents/skills; admin: /etc/codex/skills | [Provider documentation](https://developers.openai.com/codex/build-skills) |
 | Gemini CLI | .gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 | OpenCode | .opencode/skills/<id>/SKILL.md; user: ~/.config/opencode/skills/<id>/SKILL.md | [Provider documentation](https://opencode.ai/docs/skills/) |
+| JetBrains Junie | .junie/skills/<name>/SKILL.md; user: ~/.junie/skills/<name>/SKILL.md; also .agents/skills/ in trusted projects and ~/.agents/skills/ | [Provider documentation](https://www.jetbrains.com/help/junie/agent-skills.html) |
 
 ### 2. Understanding the Spec
 
@@ -1398,6 +1412,7 @@ Give your agent the commands and conventions it needs for the repository:
 | OpenAI Codex | Project AGENTS.md file with hierarchical loading | AGENTS.md, AGENTS.override.md | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
 | Gemini CLI | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | GEMINI.md; context.fileName in .gemini/settings.json | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | OpenCode | AGENTS.md supplies persistent project guidance. Configured instruction files load after discovered AGENTS.md files. | AGENTS.md; instructions in opencode.json(c) | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| JetBrains Junie | Junie CLI checks .junie/AGENTS.md first, then root AGENTS.md together with .junie/playbook.md and .junie/rules/*.md if present, then the legacy guidelines locations. | .junie/AGENTS.md or root AGENTS.md (legacy: .junie/guidelines.md or .junie/guidelines/) | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
 
 ### 2. What Agent Instructions Do
 
@@ -1480,6 +1495,7 @@ Keep personal preferences separate from the project instructions shared with you
 | OpenAI Codex | User-level AGENTS.md with override precedence | ~/.codex/AGENTS.md, ~/.codex/AGENTS.override.md | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
 | Gemini CLI | User context supplies default instructions across projects and is loaded before workspace context. | ~/.gemini/GEMINI.md | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | OpenCode | Global AGENTS.md supplies guidance across projects and loads before project AGENTS.md files. | ~/.config/opencode/AGENTS.md | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| JetBrains Junie | Junie CLI applies global guidelines across projects. Project guidelines take precedence on conflicts, and identical global and project content is used only once. | ~/.junie/AGENTS.md | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
 
 **Recommendation:** If your assistants support `AGENTS.md`, start there for shared team instructions.
 Add provider-specific files only when you need unique capabilities such as Claude imports,
@@ -2302,6 +2318,18 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**JetBrains Junie — `.junie/mcp/mcp.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 2. What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that connects AI applications
@@ -2509,6 +2537,18 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**JetBrains Junie — `.junie/mcp/mcp.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 6. Configuration Scopes
 
 MCP servers can be configured at different levels—personal, project, or organization-wide.
@@ -2569,6 +2609,15 @@ MCP servers can be configured at different levels—personal, project, or organi
 
 [Official OpenCode documentation](https://opencode.ai/docs/mcp-servers/)
 
+**JetBrains Junie:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Project | `.junie/mcp/mcp.json` | This project (shareable with the team) |
+| User | `~/.junie/mcp/mcp.json` | You only (all projects) |
+
+[Official JetBrains Junie documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html)
+
 ### 7. Check Your Provider Details
 
 | Provider | Implementation | Documented location | Support | Source |
@@ -2579,6 +2628,7 @@ MCP servers can be configured at different levels—personal, project, or organi
 | OpenAI Codex | MCP servers with stdio and Streamable HTTP transports | ~/.codex/config.toml, .codex/config.toml | full | [Provider documentation](https://developers.openai.com/codex/extend/mcp) |
 | Gemini CLI | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | .gemini/settings.json, ~/.gemini/settings.json | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | OpenCode | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | mcp.servers in opencode.json(c) | full | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
+| JetBrains Junie | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | .junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
 
 ### 8. Security Considerations
 
@@ -3231,4 +3281,56 @@ Coverage: 13 primitives tracked — 11 full, 1 partial, 1 DIY/manual. 13 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Verification / Evals | diy | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | [Provider documentation](https://opencode.ai/docs/instructions/) |
+
+## JetBrains Junie
+
+Coverage: 13 primitives tracked — 9 full, 3 partial, 1 DIY/manual. 13 of 13 cited to provider documentation.
+
+### Instructions
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Persistent Instructions | full | Junie CLI checks .junie/AGENTS.md first, then root AGENTS.md together with .junie/playbook.md and .junie/rules/*.md if present, then the legacy guidelines locations. | `.junie/AGENTS.md or root AGENTS.md (legacy: .junie/guidelines.md or .junie/guidelines/)` | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| User Scope Instructions | full | Junie CLI applies global guidelines across projects. Project guidelines take precedence on conflicts, and identical global and project content is used only once. | `~/.junie/AGENTS.md` | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| Directory / Path Scope Instructions | diy | No dedicated directory- or path-scoped instructions are documented. Junie CLI combines .junie/rules/*.md with root AGENTS.md as project guidance, not as rules matched to individual paths. | `No documented path-scoped location` | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+
+### Procedures
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Skills / Workflows | full | Junie CLI loads relevant skills on demand. You can also invoke an enabled skill with /<skill-name> or reference it with $<skill-name>. | `.junie/skills/<name>/SKILL.md; user: ~/.junie/skills/<name>/SKILL.md; also .agents/skills/ in trusted projects and ~/.agents/skills/` | [Provider documentation](https://www.jetbrains.com/help/junie/agent-skills.html) |
+| Slash Commands | full | Markdown prompt files define reusable Junie CLI slash commands with optional YAML frontmatter and named arguments. | `.junie/commands/<name>.md; user: ~/.junie/commands/<name>.md` | [Provider documentation](https://www.jetbrains.com/help/junie/custom-slash-commands.html) |
+
+### Tools & Context
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Tool Integrations (MCP) | full | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | `.junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+
+### Delegation
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Agent Mode | partial | Junie CLI can delegate matching tasks to subagents. To run a custom agent as the main agent for regular prompts, use --agent, which locks the session to Classic mode. | `Junie CLI --agent <name>` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-subagents.html) |
+| Custom Agents | full | Junie CLI delegates matching tasks to Markdown subagents. The body defines the prompt, and optional YAML frontmatter can configure model and tool access. | `.junie/agents/*.md or .agents/*.md; user: ~/.junie/agents/*.md or ~/.agents/*.md` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-subagents.html) |
+
+### Control & Approval
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Permissions & Guardrails | full | Use root .aiignore to restrict access to files and folders. The IDE plugin Action Allowlist exempts configured sensitive actions from approval; its MCP rule applies to all MCP tools, not selected tools. | `.aiignore; IDE plugin Action Allowlist` | [Provider documentation](https://www.jetbrains.com/help/junie/action-allowlist.html) |
+| Lifecycle Hooks | full | Early Access CLI hooks can run commands at lifecycle events. Project-local hooks are ignored by default; pass the file explicitly to enable them. | `hooks in ~/.junie/config.json or a file passed with --config-location; installed extension: hooks/hooks.json` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
+| Runtime Sandbox | partial | In untrusted projects, Junie CLI starts user-scope local MCP servers from an isolated directory or Junie Home outside the project. This documents a working-directory boundary, not a general filesystem or network sandbox. | `User-scope local servers in ~/.junie/mcp/mcp.json` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+
+### Distribution
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Configuration Distribution | full | Junie CLI extensions bundle skills, MCP servers, subagents, slash commands, guidelines, and hooks. Install them from marketplaces at project or user scope. | `/extensions; .junie/extensions.json or ~/.junie/extensions/extensions.json` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-extensions.html) |
+
+### Verification & Observability
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Verification / Evals | partial | An Early Access Stop hook can run checks and block submission. It does not run for chat-type tasks, and the hooks guide does not describe a dedicated eval runner. | `hooks.Stop in ~/.junie/config.json or a file passed with --config-location` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
 

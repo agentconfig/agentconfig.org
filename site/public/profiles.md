@@ -317,3 +317,55 @@ Coverage: 13 primitives tracked — 11 full, 1 partial, 1 DIY/manual. 13 of 13 c
 |-----------|---------|-----------------|----------|--------|
 | Verification / Evals | diy | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | [Provider documentation](https://opencode.ai/docs/instructions/) |
 
+## JetBrains Junie
+
+Coverage: 13 primitives tracked — 9 full, 3 partial, 1 DIY/manual. 13 of 13 cited to provider documentation.
+
+### Instructions
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Persistent Instructions | full | Junie CLI checks .junie/AGENTS.md first, then root AGENTS.md together with .junie/playbook.md and .junie/rules/*.md if present, then the legacy guidelines locations. | `.junie/AGENTS.md or root AGENTS.md (legacy: .junie/guidelines.md or .junie/guidelines/)` | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| User Scope Instructions | full | Junie CLI applies global guidelines across projects. Project guidelines take precedence on conflicts, and identical global and project content is used only once. | `~/.junie/AGENTS.md` | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| Directory / Path Scope Instructions | diy | No dedicated directory- or path-scoped instructions are documented. Junie CLI combines .junie/rules/*.md with root AGENTS.md as project guidance, not as rules matched to individual paths. | `No documented path-scoped location` | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+
+### Procedures
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Skills / Workflows | full | Junie CLI loads relevant skills on demand. You can also invoke an enabled skill with /<skill-name> or reference it with $<skill-name>. | `.junie/skills/<name>/SKILL.md; user: ~/.junie/skills/<name>/SKILL.md; also .agents/skills/ in trusted projects and ~/.agents/skills/` | [Provider documentation](https://www.jetbrains.com/help/junie/agent-skills.html) |
+| Slash Commands | full | Markdown prompt files define reusable Junie CLI slash commands with optional YAML frontmatter and named arguments. | `.junie/commands/<name>.md; user: ~/.junie/commands/<name>.md` | [Provider documentation](https://www.jetbrains.com/help/junie/custom-slash-commands.html) |
+
+### Tools & Context
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Tool Integrations (MCP) | full | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | `.junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+
+### Delegation
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Agent Mode | partial | Junie CLI can delegate matching tasks to subagents. To run a custom agent as the main agent for regular prompts, use --agent, which locks the session to Classic mode. | `Junie CLI --agent <name>` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-subagents.html) |
+| Custom Agents | full | Junie CLI delegates matching tasks to Markdown subagents. The body defines the prompt, and optional YAML frontmatter can configure model and tool access. | `.junie/agents/*.md or .agents/*.md; user: ~/.junie/agents/*.md or ~/.agents/*.md` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-subagents.html) |
+
+### Control & Approval
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Permissions & Guardrails | full | Use root .aiignore to restrict access to files and folders. The IDE plugin Action Allowlist exempts configured sensitive actions from approval; its MCP rule applies to all MCP tools, not selected tools. | `.aiignore; IDE plugin Action Allowlist` | [Provider documentation](https://www.jetbrains.com/help/junie/action-allowlist.html) |
+| Lifecycle Hooks | full | Early Access CLI hooks can run commands at lifecycle events. Project-local hooks are ignored by default; pass the file explicitly to enable them. | `hooks in ~/.junie/config.json or a file passed with --config-location; installed extension: hooks/hooks.json` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
+| Runtime Sandbox | partial | In untrusted projects, Junie CLI starts user-scope local MCP servers from an isolated directory or Junie Home outside the project. This documents a working-directory boundary, not a general filesystem or network sandbox. | `User-scope local servers in ~/.junie/mcp/mcp.json` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+
+### Distribution
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Configuration Distribution | full | Junie CLI extensions bundle skills, MCP servers, subagents, slash commands, guidelines, and hooks. Install them from marketplaces at project or user scope. | `/extensions; .junie/extensions.json or ~/.junie/extensions/extensions.json` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-extensions.html) |
+
+### Verification & Observability
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Verification / Evals | partial | An Early Access Stop hook can run checks and block submission. It does not run for chat-type tasks, and the hooks guide does not describe a dedicated eval runner. | `hooks.Stop in ~/.junie/config.json or a file passed with --config-location` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
+

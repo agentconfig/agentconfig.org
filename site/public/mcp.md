@@ -89,6 +89,18 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**JetBrains Junie — `.junie/mcp/mcp.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 2. What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that connects AI applications
@@ -296,6 +308,18 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**JetBrains Junie — `.junie/mcp/mcp.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 6. Configuration Scopes
 
 MCP servers can be configured at different levels—personal, project, or organization-wide.
@@ -356,6 +380,15 @@ MCP servers can be configured at different levels—personal, project, or organi
 
 [Official OpenCode documentation](https://opencode.ai/docs/mcp-servers/)
 
+**JetBrains Junie:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Project | `.junie/mcp/mcp.json` | This project (shareable with the team) |
+| User | `~/.junie/mcp/mcp.json` | You only (all projects) |
+
+[Official JetBrains Junie documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html)
+
 ### 7. Check Your Provider Details
 
 | Provider | Implementation | Documented location | Support | Source |
@@ -366,6 +399,7 @@ MCP servers can be configured at different levels—personal, project, or organi
 | OpenAI Codex | MCP servers with stdio and Streamable HTTP transports | ~/.codex/config.toml, .codex/config.toml | full | [Provider documentation](https://developers.openai.com/codex/extend/mcp) |
 | Gemini CLI | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | .gemini/settings.json, ~/.gemini/settings.json | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | OpenCode | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | mcp.servers in opencode.json(c) | full | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
+| JetBrains Junie | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | .junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
 
 ### 8. Security Considerations
 

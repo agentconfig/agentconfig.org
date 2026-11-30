@@ -41,6 +41,7 @@ description: Explain a failing test and suggest the smallest fix. Use when a tes
 | OpenAI Codex | .agents/skills/<name>/SKILL.md (repo scope, up to repo root); personal: ~/.agents/skills; admin: /etc/codex/skills | [Provider documentation](https://developers.openai.com/codex/build-skills) |
 | Gemini CLI | .gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 | OpenCode | .opencode/skills/<id>/SKILL.md; user: ~/.config/opencode/skills/<id>/SKILL.md | [Provider documentation](https://opencode.ai/docs/skills/) |
+| JetBrains Junie | .junie/skills/<name>/SKILL.md; user: ~/.junie/skills/<name>/SKILL.md; also .agents/skills/ in trusted projects and ~/.agents/skills/ | [Provider documentation](https://www.jetbrains.com/help/junie/agent-skills.html) |
 
 ### 2. Understanding the Spec
 
