@@ -48,7 +48,7 @@ export function App(): VNode {
       <Section
         id="comparison"
         title="Provider Comparison"
-        description="Compare how primitives are implemented across GitHub Copilot, Claude Code, Cursor, OpenAI Codex, Gemini CLI, and OpenCode."
+        description="Compare how primitives are implemented across GitHub Copilot, Claude Code, Cursor, OpenAI Codex, Gemini CLI, OpenCode, JetBrains Junie, and Google Antigravity."
       >
         <ProviderComparisonSection />
       </Section>
