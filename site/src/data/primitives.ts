@@ -358,15 +358,17 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'claude',
-        implementation: 'Command files with frontmatter and $ARGUMENTS',
-        location: '.claude/commands/*.md',
+        implementation: 'Custom commands have been merged into skills and are invoked with /skill-name (the skill folder name becomes the command). Existing .claude/commands/ files keep working.',
+        location: '.claude/skills/<name>/SKILL.md (legacy: .claude/commands/*.md)',
         support: 'full',
+        sourceUrl: 'https://code.claude.com/docs/en/skills',
       },
       {
         provider: 'cursor',
-        implementation: 'Custom commands with parameters and reusable workflows',
-        location: '.cursor/commands/*.md',
+        implementation: 'Slash commands are skills with disable-model-invocation: true. The built-in /migrate-to-skills skill converts existing user-level and workspace-level slash commands into skills, preserving explicit invocation.',
+        location: '.cursor/skills/<name>/SKILL.md',
         support: 'full',
+        sourceUrl: 'https://cursor.com/docs/skills',
       },
       {
         provider: 'codex',
