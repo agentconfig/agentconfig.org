@@ -52,6 +52,11 @@ Add only Claude-specific guidance here.`,
   }
 }`,
   },
+  opencode: {
+    filename: 'AGENTS.md',
+    language: 'markdown',
+    code: sharedAgentsExample,
+  },
 } satisfies Record<Provider, StarterExample>
 
 const sharedSkillExample = `---
@@ -89,6 +94,11 @@ export const skillStarterExamples = {
   },
   gemini: {
     filename: '.agents/skills/explain-failure/SKILL.md',
+    language: 'markdown',
+    code: sharedSkillExample,
+  },
+  opencode: {
+    filename: '.opencode/skills/explain-failure/SKILL.md',
     language: 'markdown',
     code: sharedSkillExample,
   },
@@ -137,6 +147,21 @@ url = "https://api.githubcopilot.com/mcp/"`,
   "mcpServers": {
     "github": {
       "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}`,
+  },
+  opencode: {
+    filename: 'opencode.json',
+    language: 'json',
+    code: `{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/"
+      }
     }
   }
 }`,

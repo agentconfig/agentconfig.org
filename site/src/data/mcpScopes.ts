@@ -6,6 +6,7 @@ const providerNames: Readonly<Record<Provider, string>> = {
   cursor: 'Cursor',
   codex: 'OpenAI Codex',
   gemini: 'Gemini CLI',
+  opencode: 'OpenCode',
 }
 
 const mcpPrimitive = primitives.find((primitive) => primitive.id === 'tool-integrations')

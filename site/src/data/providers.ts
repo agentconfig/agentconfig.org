@@ -12,4 +12,5 @@ export const providers: ProviderMeta[] = [
   { id: 'cursor', name: 'Cursor', icon: '✨' },
   { id: 'codex', name: 'OpenAI Codex', icon: '⚡' },
   { id: 'gemini', name: 'Gemini CLI', icon: '♊' },
+  { id: 'opencode', name: 'OpenCode', icon: '🧩' },
 ]
