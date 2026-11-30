@@ -352,9 +352,10 @@ export const primitives: Primitive[] = [
     implementations: [
       {
         provider: 'copilot',
-        implementation: 'Prompt files invoked via / commands',
+        implementation: 'Prompt files are in public preview and available only in VS Code, Visual Studio, and JetBrains IDEs. In VS Code, invoke them with / in Copilot Chat.',
         location: '.github/prompts/*.prompt.md',
-        support: 'full',
+        support: 'partial',
+        sourceUrl: 'https://docs.github.com/en/copilot/tutorials/customization-library/prompt-files/your-first-prompt-file',
       },
       {
         provider: 'claude',
