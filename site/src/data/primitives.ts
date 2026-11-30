@@ -1003,10 +1003,10 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'opencode',
-        implementation: 'No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run.',
-        location: 'AGENTS.md (verification instructions)',
-        support: 'diy',
-        sourceUrl: 'https://opencode.ai/docs/instructions/',
+        implementation: 'A server plugin can inspect tool results and failures with an execute.after tool hook and prompt the session again with ctx.session.prompt. No dedicated end-of-turn hook is documented.',
+        location: 'Server plugin: ctx.tool.hook("execute.after") and ctx.session.prompt',
+        support: 'partial',
+        sourceUrl: 'https://opencode.ai/docs/build/plugins/server',
       },
       {
         provider: 'junie',
