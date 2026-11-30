@@ -680,10 +680,10 @@ export const primitives: Primitive[] = [
     implementations: [
       {
         provider: 'copilot',
-        implementation: 'Org policies and tool permissions',
-        location: 'Organization or repository Settings > Copilot > Internet access',
+        implementation: 'Before each tool runs, a preToolUse hook in .github/hooks/*.json (personal CLI default on macOS and Linux: ~/.copilot/hooks/*.json) can return a permissionDecision of "allow", "deny", or "ask", with permissionDecisionReason required for "deny" and "ask" treated as "deny" in cloud agent. Command preToolUse hooks fail closed on errors but fail open on timeouts, falling back to the normal permission flow; in Copilot CLI, permissionRequest can allow or deny before that flow runs, and organization settings still control cloud agent internet access.',
+        location: '.github/hooks/*.json (preToolUse, permissionRequest); Settings > Copilot > Internet access for cloud agent',
         support: 'full',
-        sourceUrl: 'https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall',
+        sourceUrl: 'https://docs.github.com/en/copilot/reference/hooks-reference',
       },
       {
         provider: 'claude',
