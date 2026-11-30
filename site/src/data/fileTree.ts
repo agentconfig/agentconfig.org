@@ -1,4 +1,4 @@
-export type Provider = 'copilot' | 'claude' | 'cursor' | 'codex'
+export type Provider = 'copilot' | 'claude' | 'cursor' | 'codex' | 'gemini'
 
 export interface FileNode {
   /** Unique identifier for the node */
@@ -32,14 +32,16 @@ import { copilotGlobalTree, copilotTree } from './fileTrees/copilot'
 import { claudeGlobalTree, claudeTree } from './fileTrees/claude'
 import { cursorGlobalTree, cursorTree } from './fileTrees/cursor'
 import { codexGlobalTree, codexTree } from './fileTrees/codex'
+import { geminiGlobalTree, geminiTree } from './fileTrees/gemini'
 
-export { copilotGlobalTree, copilotTree, claudeTree, claudeGlobalTree, cursorTree, cursorGlobalTree, codexTree, codexGlobalTree }
+export { copilotGlobalTree, copilotTree, claudeTree, claudeGlobalTree, cursorTree, cursorGlobalTree, codexTree, codexGlobalTree, geminiTree, geminiGlobalTree }
 
 export const trees: Record<Provider, FileNode> = {
   copilot: copilotTree,
   claude: claudeTree,
   cursor: cursorTree,
   codex: codexTree,
+  gemini: geminiTree,
 }
 
 export const globalTrees: Record<Provider, FileNode> = {
@@ -47,4 +49,5 @@ export const globalTrees: Record<Provider, FileNode> = {
   claude: claudeGlobalTree,
   cursor: cursorGlobalTree,
   codex: codexGlobalTree,
+  gemini: geminiGlobalTree,
 }

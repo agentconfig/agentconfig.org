@@ -43,6 +43,15 @@ Add only Claude-specific guidance here.`,
     language: 'markdown',
     code: sharedAgentsExample,
   },
+  gemini: {
+    filename: '.gemini/settings.json',
+    language: 'json',
+    code: `{
+  "context": {
+    "fileName": ["AGENTS.md", "GEMINI.md"]
+  }
+}`,
+  },
 } satisfies Record<Provider, StarterExample>
 
 const sharedSkillExample = `---
@@ -74,6 +83,11 @@ export const skillStarterExamples = {
     code: sharedSkillExample,
   },
   codex: {
+    filename: '.agents/skills/explain-failure/SKILL.md',
+    language: 'markdown',
+    code: sharedSkillExample,
+  },
+  gemini: {
     filename: '.agents/skills/explain-failure/SKILL.md',
     language: 'markdown',
     code: sharedSkillExample,
@@ -115,5 +129,16 @@ claude mcp list`,
     language: 'toml',
     code: `[mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"`,
+  },
+  gemini: {
+    filename: '.gemini/settings.json',
+    language: 'json',
+    code: `{
+  "mcpServers": {
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}`,
   },
 } satisfies Record<Provider, StarterExample>

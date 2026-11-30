@@ -1,11 +1,12 @@
-import { primitives } from './primitives'
+import { primitives, type Provider } from './primitives'
 
-const providerNames = {
+const providerNames: Readonly<Record<Provider, string>> = {
   copilot: 'GitHub Copilot',
   claude: 'Claude Code',
   cursor: 'Cursor',
   codex: 'OpenAI Codex',
-} as const
+  gemini: 'Gemini CLI',
+}
 
 const mcpPrimitive = primitives.find((primitive) => primitive.id === 'tool-integrations')
 
