@@ -824,10 +824,10 @@ export const primitives: Primitive[] = [
     implementations: [
       {
         provider: 'copilot',
-        implementation: 'Policy and execution constraints in agent runtime and org settings',
-        location: 'Organization or repository Settings > Copilot > Internet access',
-        support: 'partial',
-        sourceUrl: 'https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall',
+        implementation: 'Copilot CLI provides a local session sandbox managed with /sandbox; grant extra paths in ~/.copilot/settings.json under sandbox.userPolicy.filesystem.readonlyPaths or sandbox.userPolicy.filesystem.readwritePaths, and when the sandbox is enabled, command hooks follow the same sandbox policy rules as agent shell commands. Copilot in the cloud can run in a cloud sandbox, a GitHub Actions runner, or a remote custom environment; the cloud agent firewall still controls internet access.',
+        location: 'Copilot CLI /sandbox; sandbox.userPolicy in ~/.copilot/settings.json; cloud sandbox or Actions environment for cloud sessions',
+        support: 'full',
+        sourceUrl: 'https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes',
       },
       {
         provider: 'claude',
