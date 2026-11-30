@@ -968,10 +968,10 @@ export const primitives: Primitive[] = [
     implementations: [
       {
         provider: 'copilot',
-        implementation: 'Run tests/lint via terminal tools',
-        location: 'Copilot cloud agent Bash tool',
+        implementation: 'An agentStop command hook can return decision: "block" when the main agent finishes a turn to force another turn.',
+        location: '.github/hooks/*.json (personal CLI default on macOS and Linux: ~/.copilot/hooks/*.json)',
         support: 'full',
-        sourceUrl: 'https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall',
+        sourceUrl: 'https://docs.github.com/en/copilot/reference/hooks-reference',
       },
       {
         provider: 'claude',
@@ -982,16 +982,17 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'cursor',
-        implementation: 'Integrated terminal for test execution',
-        location: 'Cursor Editor integrated terminal',
+        implementation: 'A stop hook can return followup_message when the agent finishes to send it another message and keep it working.',
+        location: '.cursor/hooks.json',
         support: 'full',
+        sourceUrl: 'https://cursor.com/docs/hooks',
       },
       {
         provider: 'codex',
-        implementation: 'Shell tool for running tests/lint in agent mode',
-        location: 'Codex CLI',
+        implementation: 'A Stop hook can tell Codex to continue the turn.',
+        location: '.codex/hooks.json (trusted project); user default on macOS and Linux: ~/.codex/hooks.json; or inline under [hooks] in config.toml',
         support: 'full',
-        sourceUrl: 'https://developers.openai.com/codex/cli',
+        sourceUrl: 'https://learn.chatgpt.com/docs/hooks',
       },
       {
         provider: 'gemini',
