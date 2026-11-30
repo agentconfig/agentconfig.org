@@ -49,7 +49,7 @@ export function App(): VNode {
       <Section
         id="standards"
         title="Shared Standards"
-        description="Start with the open standards most agents read; the comparison below covers how each provider differs"
+        description="Start with the open standards most agents already read, then use the comparison below to see where each provider differs."
       >
         <StandardsSection />
       </Section>

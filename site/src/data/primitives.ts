@@ -169,7 +169,7 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'gemini',
-        implementation: 'On-demand Agent Skills. Workspace skills take precedence over user skills; within either tier, the .agents alias wins for matching names.',
+        implementation: 'On-demand Agent Skills. Workspace skills take precedence over user skills, and within either tier the .agents alias wins for matching names.',
         location: '.gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills',
         support: 'full',
         sourceUrl: 'https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md',
@@ -557,7 +557,7 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'codex',
-        implementation: 'Author reusable procedures as Agent Skills in .agents/skills/<name>/SKILL.md (personal: ~/.agents/skills) and invoke them explicitly with $<name> or let Codex select them implicitly by matching the task to the skill description; for quick reuse, the TUI can save up to ten prompts or slash commands in tui.presets.<digit>.input in ~/.codex/config.toml, shown by /presets.',
+        implementation: 'Write reusable procedures as Agent Skills in .agents/skills/<name>/SKILL.md (or ~/.agents/skills for personal skills) and invoke them with $<name>, or let Codex pick them up from the skill description. For quick reuse, the TUI can also save up to ten prompts or slash commands under tui.presets.<digit>.input in ~/.codex/config.toml, which you can view with /presets.',
         location: '.agents/skills/<name>/SKILL.md (invoke with $<name>); tui.presets in ~/.codex/config.toml',
         support: 'full',
         sourceUrl: 'https://developers.openai.com/codex/skills',
@@ -680,7 +680,7 @@ export const primitives: Primitive[] = [
     implementations: [
       {
         provider: 'copilot',
-        implementation: 'Before each tool runs, a preToolUse hook in .github/hooks/*.json (personal CLI default on macOS and Linux: ~/.copilot/hooks/*.json) can return a permissionDecision of "allow", "deny", or "ask", with permissionDecisionReason required for "deny" and "ask" treated as "deny" in cloud agent. Command preToolUse hooks fail closed on errors but fail open on timeouts, falling back to the normal permission flow; in Copilot CLI, permissionRequest can allow or deny before that flow runs, and organization settings still control cloud agent internet access.',
+        implementation: 'Before each tool runs, a preToolUse hook in .github/hooks/*.json (or ~/.copilot/hooks/*.json by default in Copilot CLI on macOS and Linux) can return a permissionDecision of "allow", "deny", or "ask", with permissionDecisionReason required for "deny" and "ask" treated as "deny" in cloud agent. Command preToolUse hooks fail closed on errors and fail open on timeouts, falling back to the normal permission flow. In Copilot CLI, permissionRequest can allow or deny before that flow runs, and organization settings still control cloud agent internet access.',
         location: '.github/hooks/*.json (preToolUse, permissionRequest); Settings > Copilot > Internet access for cloud agent',
         support: 'full',
         sourceUrl: 'https://docs.github.com/en/copilot/reference/hooks-reference',
@@ -708,7 +708,7 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'gemini',
-        implementation: 'general.defaultApprovalMode sets the tool approval mode (default, auto_edit, or plan); tools.core restricts built-in tools to an allowlist, tools.allowed lets named tools skip confirmation, tools.confirmationRequired always asks for confirmation for named tools, and tools.exclude hides named tools from discovery. Use policyPaths to load policy files; a BeforeTool command hook can still deny a tool call and return a reason.',
+        implementation: 'general.defaultApprovalMode sets the tool approval mode (default, auto_edit, or plan). From there, tools.core restricts built-in tools to an allowlist, tools.allowed lets named tools skip confirmation, tools.confirmationRequired always asks before running named tools, and tools.exclude hides named tools from discovery. Use policyPaths to load policy files, and a BeforeTool command hook can still deny a tool call with a reason.',
         location: 'general.defaultApprovalMode and tools.* in .gemini/settings.json; policyPaths; hooks',
         support: 'full',
         sourceUrl: 'https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md',
@@ -722,7 +722,7 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'junie',
-        implementation: 'Use root .aiignore to restrict access to files and folders. The IDE plugin Action Allowlist exempts configured sensitive actions from approval; its MCP rule applies to all MCP tools, not selected tools.',
+        implementation: 'Use a root .aiignore file to restrict access to files and folders. The IDE plugin Action Allowlist lets you exempt sensitive actions from approval, though its MCP rule applies to all MCP tools rather than individual ones.',
         location: '.aiignore; IDE plugin Action Allowlist',
         support: 'full',
         sourceUrl: 'https://www.jetbrains.com/help/junie/action-allowlist.html',
@@ -794,7 +794,7 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'junie',
-        implementation: 'Early Access CLI hooks can run commands at lifecycle events. Project-local hooks are ignored by default; pass the file explicitly to enable them.',
+        implementation: 'Early Access CLI hooks can run commands at lifecycle events. Project-local hooks are ignored by default, so you have to pass the file explicitly to enable them.',
         location: 'hooks in ~/.junie/config.json or a file passed with --config-location; installed extension: hooks/hooks.json',
         support: 'full',
         sourceUrl: 'https://www.jetbrains.com/help/junie/junie-cli-hooks.html',
@@ -824,7 +824,7 @@ export const primitives: Primitive[] = [
     implementations: [
       {
         provider: 'copilot',
-        implementation: 'Copilot CLI provides a local session sandbox managed with /sandbox; grant extra paths in ~/.copilot/settings.json under sandbox.userPolicy.filesystem.readonlyPaths or sandbox.userPolicy.filesystem.readwritePaths, and when the sandbox is enabled, command hooks follow the same sandbox policy rules as agent shell commands. Copilot in the cloud can run in a cloud sandbox, a GitHub Actions runner, or a remote custom environment; the cloud agent firewall still controls internet access.',
+        implementation: 'Copilot CLI provides a local session sandbox managed with /sandbox. You can grant extra paths in ~/.copilot/settings.json under sandbox.userPolicy.filesystem.readonlyPaths or sandbox.userPolicy.filesystem.readwritePaths, and when the sandbox is enabled, command hooks follow the same sandbox policy rules as agent shell commands. Copilot in the cloud can run in a cloud sandbox, a GitHub Actions runner, or a remote custom environment, with the cloud agent firewall controlling internet access.',
         location: 'Copilot CLI /sandbox; sandbox.userPolicy in ~/.copilot/settings.json; cloud sandbox or Actions environment for cloud sessions',
         support: 'full',
         sourceUrl: 'https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes',
@@ -859,7 +859,7 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'opencode',
-        implementation: 'Rules can restrict shell commands and access to external directories, but shell commands run with the host user’s filesystem, process, and network authority.',
+        implementation: "Rules can restrict shell commands and access to external directories, but shell commands run with the host user's filesystem, process, and network authority.",
         location: 'shell and external_directory rules in permissions in opencode.json(c)',
         support: 'partial',
         sourceUrl: 'https://opencode.ai/docs/permissions/',

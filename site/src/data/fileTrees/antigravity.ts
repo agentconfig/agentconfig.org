@@ -65,7 +65,7 @@ function customizations(prefix: string, scope: 'workspace' | 'global'): FileNode
                   ? 'A reusable procedure in .agents/skills/ (legacy: .agent/skills/).'
                   : 'A reusable procedure available across projects.',
                 whatGoesHere: ['YAML description for discovery', 'Task instructions in Markdown'],
-                whenLoaded: 'The agent loads the instructions on demand; you can also invoke /explain-failure.',
+                whenLoaded: 'The agent loads the instructions on demand, or you can invoke /explain-failure directly.',
                 loadOrder: 1,
                 example: skillStarterExamples.antigravity.code,
               },
