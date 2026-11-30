@@ -557,10 +557,10 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'codex',
-        implementation: 'Built-in / commands for session control',
-        location: 'Codex CLI /permissions command',
+        implementation: 'Author reusable procedures as Agent Skills in .agents/skills/<name>/SKILL.md (personal: ~/.agents/skills) and invoke them explicitly with $<name> or let Codex select them implicitly by matching the task to the skill description; for quick reuse, the TUI can save up to ten prompts or slash commands in tui.presets.<digit>.input in ~/.codex/config.toml, shown by /presets.',
+        location: '.agents/skills/<name>/SKILL.md (invoke with $<name>); tui.presets in ~/.codex/config.toml',
         support: 'full',
-        sourceUrl: 'https://developers.openai.com/codex/cli',
+        sourceUrl: 'https://developers.openai.com/codex/skills',
       },
       {
         provider: 'gemini',
