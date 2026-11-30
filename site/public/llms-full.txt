@@ -65,6 +65,7 @@ A durable set of norms that define "good" for your project.
 | Claude Code | Project memory file with @imports | `./CLAUDE.md, ./.claude/CLAUDE.md` | full | [Provider documentation](https://code.claude.com/docs/en/memory) |
 | Cursor | Project instructions file | `AGENTS.md` | full | [Provider documentation](https://cursor.com/docs/context/rules) |
 | OpenAI Codex | Project AGENTS.md file with hierarchical loading | `AGENTS.md, AGENTS.override.md` | full | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
+| gemini | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | `GEMINI.md; context.fileName in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 
 ---
 
@@ -91,6 +92,7 @@ User-level preferences that apply across all projects.
 | Claude Code | User-level memory and config | `~/.claude/CLAUDE.md` | full | [Provider documentation](https://code.claude.com/docs/en/memory) |
 | Cursor | User-level settings and preferences | `User Rules (global to your Cursor environment; not stored on the file system)` | full | [Provider documentation](https://cursor.com/docs/skills) |
 | OpenAI Codex | User-level AGENTS.md with override precedence | `~/.codex/AGENTS.md, ~/.codex/AGENTS.override.md` | full | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
+| gemini | User context supplies default instructions across projects and is loaded before workspace context. | `~/.gemini/GEMINI.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 
 ---
 
@@ -117,6 +119,7 @@ Instructions that apply only to specific file paths.
 | Claude Code | Rule files with globs frontmatter | `.claude/rules/*.md` | full | [Provider documentation](https://code.claude.com/docs/en/memory) |
 | Cursor | Rules with path patterns | `.cursor/rules/*.mdc` | full | [Provider documentation](https://cursor.com/docs/context/rules) |
 | OpenAI Codex | Nested AGENTS.md files with hierarchical merge | `subdir/AGENTS.md, subdir/AGENTS.override.md` | full | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
+| gemini | When a tool accesses a file or directory, the CLI scans its directory and ancestors up to a trusted root for context files. | `subdir/GEMINI.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 
 ---
 
@@ -145,6 +148,7 @@ Reusable multi-step procedures for common tasks.
 | Claude Code | Skill modules in .claude directory | `.claude/skills/<name>/SKILL.md (also ~/.claude/skills/<name>/SKILL.md for personal skills)` | full | [Provider documentation](https://code.claude.com/docs/en/skills) |
 | Cursor | Skill modules as portable, reusable packages | `.cursor/skills/<name>/SKILL.md (also discovers .agents/skills, .claude/skills, .codex/skills, and their ~/ personal equivalents)` | full | [Provider documentation](https://cursor.com/docs/skills) |
 | OpenAI Codex | Skill modules following agentskills.io specification | `.agents/skills/<name>/SKILL.md (repo scope, up to repo root); personal: ~/.agents/skills; admin: /etc/codex/skills` | full | [Provider documentation](https://developers.openai.com/codex/build-skills) |
+| gemini | On-demand Agent Skills. Workspace skills take precedence over user skills; within either tier, the .agents alias wins for matching names. | `.gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 
 ---
 
@@ -167,10 +171,11 @@ Repeatable prompts invoked via / commands.
 
 | Provider | Implementation | Location | Support | Source |
 |----------|---------------|----------|---------|--------|
-| GitHub Copilot | Prompt files invoked via / commands | `.github/prompts/*.prompt.md` | full | — |
-| Claude Code | Command files with frontmatter and $ARGUMENTS | `.claude/commands/*.md` | full | — |
-| Cursor | Custom commands with parameters and reusable workflows | `.cursor/commands/*.md` | full | — |
+| GitHub Copilot | Prompt files are in public preview and available only in VS Code, Visual Studio, and JetBrains IDEs. In VS Code, invoke them with / in Copilot Chat. | `.github/prompts/*.prompt.md` | partial | [Provider documentation](https://docs.github.com/en/copilot/tutorials/customization-library/prompt-files/your-first-prompt-file) |
+| Claude Code | Custom commands have been merged into skills and are invoked with /skill-name (the skill folder name becomes the command). Existing .claude/commands/ files keep working. | `.claude/skills/<name>/SKILL.md (legacy: .claude/commands/*.md)` | full | [Provider documentation](https://code.claude.com/docs/en/skills) |
+| Cursor | Slash commands are skills with disable-model-invocation: true. The built-in /migrate-to-skills skill converts existing user-level and workspace-level slash commands into skills, preserving explicit invocation. | `.cursor/skills/<name>/SKILL.md` | full | [Provider documentation](https://cursor.com/docs/skills) |
 | OpenAI Codex | Built-in / commands for session control | `Codex CLI /permissions command` | full | [Provider documentation](https://developers.openai.com/codex/cli) |
+| gemini | TOML custom commands save reusable prompts. Project commands override user commands with the same name. | `.gemini/commands/*.toml, ~/.gemini/commands/*.toml` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/custom-commands.md) |
 
 ---
 
@@ -199,6 +204,7 @@ External tools for retrieving facts and taking actions.
 | Claude Code | MCP servers and tool calling | `.mcp.json or ~/.claude.json` | full | [Provider documentation](https://code.claude.com/docs/en/mcp) |
 | Cursor | MCP servers with stdio, SSE, and Streamable HTTP transports | `.cursor/mcp.json, ~/.cursor/mcp.json` | full | [Provider documentation](https://cursor.com/docs/context/mcp) |
 | OpenAI Codex | MCP servers with stdio and Streamable HTTP transports | `~/.codex/config.toml, .codex/config.toml` | full | [Provider documentation](https://developers.openai.com/codex/extend/mcp) |
+| gemini | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | `.gemini/settings.json, ~/.gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 
 ---
 
@@ -227,6 +233,7 @@ Multi-step execution with planning and tool use.
 | Claude Code | Agentic workflows in Claude Code | `Claude Code` | full | [Provider documentation](https://code.claude.com/docs/en/sub-agents) |
 | Cursor | Cursor Agent mode for multi-step execution | `Agent (Chat) and Cloud Agents` | full | [Provider documentation](https://cursor.com/docs/agent/hooks) |
 | OpenAI Codex | Agentic coding with multi-step execution | `Codex CLI` | full | [Provider documentation](https://developers.openai.com/codex/cli) |
+| gemini | The main agent can delegate matching tasks to specialized subagents exposed as tools. | `Gemini CLI session` | partial | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
 
 ---
 
@@ -253,6 +260,7 @@ Specialized agent personas with specific roles and permissions.
 | Claude Code | Custom subagents with roles and tool permissions | `.claude/agents/*.md, ~/.claude/agents/*.md` | full | [Provider documentation](https://code.claude.com/docs/en/sub-agents) |
 | Cursor | Subagents with model selection and context isolation | `.cursor/agents/*.md` | full | — |
 | OpenAI Codex | Subagent definitions with model selection and delegation | `.codex/agents/*.toml, ~/.codex/agents/*.toml` | full | [Provider documentation](https://developers.openai.com/codex/agent-configuration/subagents) |
+| gemini | Custom subagents use Markdown with YAML frontmatter to set their role, model, and tool access. | `.gemini/agents/*.md, ~/.gemini/agents/*.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
 
 ---
 
@@ -281,6 +289,7 @@ Explicit constraints on what the AI can do.
 | Claude Code | Allow/deny lists with pattern matching and sandbox | `.claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json` | full | [Provider documentation](https://code.claude.com/docs/en/settings) |
 | Cursor | Approvals, .cursorignore, LLM safety controls, and security hooks | `Settings > Agents > Approvals & Execution, .cursorignore, permissions.json, sandbox.json` | full | [Provider documentation](https://cursor.com/docs/agent/security/run-modes) |
 | OpenAI Codex | Sandbox modes, approval policies, and admin-enforced requirements | `~/.codex/config.toml, .codex/config.toml, requirements.toml` | full | [Provider documentation](https://developers.openai.com/codex/config-file/config-reference) |
+| gemini | A BeforeTool command hook can deny a tool call and return a reason. | `hooks in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 
 ---
 
@@ -307,6 +316,7 @@ Code that runs before/after AI tool execution.
 | Claude Code | Lifecycle hooks configured in shared project settings | `.claude/settings.json, ~/.claude/settings.json, .claude/settings.local.json` | full | [Provider documentation](https://code.claude.com/docs/en/hooks) |
 | Cursor | Session, execution, and file operation hooks | `.cursor/hooks.json` | full | [Provider documentation](https://cursor.com/docs/agent/hooks) |
 | OpenAI Codex | Lifecycle hooks (session, subagent, prompt, tool, compaction events) via hooks.json or config.toml | `~/.codex/hooks.json, .codex/hooks.json, ~/.codex/config.toml, .codex/config.toml` | full | [Provider documentation](https://developers.openai.com/codex/hooks) |
+| gemini | Command hooks run on events such as SessionStart, BeforeTool, and AfterAgent. | `hooks in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 
 ---
 
@@ -333,6 +343,7 @@ Execution boundaries that constrain what agent actions can do.
 | Claude Code | Sandboxing and command allow/deny controls | `.claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json` | full | [Provider documentation](https://code.claude.com/docs/en/settings) |
 | Cursor | Run modes with sandboxing, plus allow/deny permissions | `Settings > Agents > Approvals & Execution, permissions.json, sandbox.json` | full | [Provider documentation](https://cursor.com/docs/agent/security/run-modes) |
 | OpenAI Codex | Sandbox modes plus approval policies | `~/.codex/config.toml, .codex/config.toml, requirements.toml` | full | [Provider documentation](https://developers.openai.com/codex/config-file/config-reference) |
+| gemini | The tools.sandbox setting is evaluated before .env files are loaded. | `tools.sandbox in settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 
 ---
 
@@ -365,6 +376,7 @@ How shared agent configuration is packaged, installed, and governed.
 | Claude Code | Plugins and marketplaces with user, project, and local installation scopes | `/plugin, enabledPlugins in Claude settings` | full | [Provider documentation](https://code.claude.com/docs/en/discover-plugins) |
 | Cursor | Agent Plugins and Cursor Plugins installed from marketplaces | `Customize -> Plugins` | full | [Provider documentation](https://cursor.com/docs/plugins) |
 | OpenAI Codex | Plugins and repo or personal marketplace sources shared with ChatGPT | `codex plugin marketplace ..., .agents/plugins/marketplace.json` | full | [Provider documentation](https://developers.openai.com/plugins/build/plugins) |
+| gemini | Installable extensions bundle prompts, MCP servers, custom commands, themes, hooks, subagents, and skills. | `gemini extensions install (GitHub repository or local path)` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/index.md) |
 
 ---
 
@@ -393,6 +405,7 @@ Checks that validate AI outputs before shipping.
 | Claude Code | Run tests/lint via Bash tool with hooks | `Bash tool + hooks` | full | [Provider documentation](https://code.claude.com/docs/en/hooks) |
 | Cursor | Integrated terminal for test execution | `Cursor Editor integrated terminal` | full | — |
 | OpenAI Codex | Shell tool for running tests/lint in agent mode | `Codex CLI` | full | [Provider documentation](https://developers.openai.com/codex/cli) |
+| gemini | An AfterAgent command hook can check the final response and trigger a retry if required content is missing. | `hooks.AfterAgent in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 
 ---
 
@@ -410,7 +423,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 | Persistent Instructions | ✓ AGENTS.md or repository instructions file | ✓ Project memory file with @imports | ✓ Project instructions file | ✓ Project AGENTS.md file with hierarchical loading |
 | User Scope Instructions | ✓ User-level Copilot CLI instruction files | ✓ User-level memory and config | ✓ User-level settings and preferences | ✓ User-level AGENTS.md with override precedence |
 | Directory / Path Scope Instructions | ✓ Nested AGENTS.md or applyTo instruction files | ✓ Rule files with globs frontmatter | ✓ Rules with path patterns | ✓ Nested AGENTS.md files with hierarchical merge |
-| Slash Commands | ✓ Prompt files invoked via / commands | ✓ Command files with frontmatter and $ARGUMENTS | ✓ Custom commands with parameters and reusable workflows | ✓ Built-in / commands for session control |
+| Slash Commands | ◐ Prompt files are in public preview and available only in VS Code, Visual Studio, and JetBrains IDEs. In VS Code, invoke them with / in Copilot Chat. | ✓ Custom commands have been merged into skills and are invoked with /skill-name (the skill folder name becomes the command). Existing .claude/commands/ files keep working. | ✓ Slash commands are skills with disable-model-invocation: true. The built-in /migrate-to-skills skill converts existing user-level and workspace-level slash commands into skills, preserving explicit invocation. | ✓ Built-in / commands for session control |
 | Custom Agents | ✓ Agent definition files | ✓ Custom subagents with roles and tool permissions | ✓ Subagents with model selection and context isolation | ✓ Subagent definitions with model selection and delegation |
 | Permissions & Guardrails | ✓ Org policies and tool permissions | ✓ Allow/deny lists with pattern matching and sandbox | ✓ Approvals, .cursorignore, LLM safety controls, and security hooks | ✓ Sandbox modes, approval policies, and admin-enforced requirements |
 | Lifecycle Hooks | ✓ Lifecycle hooks for Copilot CLI and cloud agent | ✓ Lifecycle hooks configured in shared project settings | ✓ Session, execution, and file operation hooks | ✓ Lifecycle hooks (session, subagent, prompt, tool, compaction events) via hooks.json or config.toml |
@@ -442,7 +455,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 - Persistent Instructions: `./CLAUDE.md, ./.claude/CLAUDE.md`
 - User Scope Instructions: `~/.claude/CLAUDE.md`
 - Directory / Path Scope Instructions: `.claude/rules/*.md`
-- Slash Commands: `.claude/commands/*.md`
+- Slash Commands: `.claude/skills/<name>/SKILL.md (legacy: .claude/commands/*.md)`
 - Custom Agents: `.claude/agents/*.md, ~/.claude/agents/*.md`
 - Permissions & Guardrails: `.claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json`
 - Lifecycle Hooks: `.claude/settings.json, ~/.claude/settings.json, .claude/settings.local.json`
@@ -457,7 +470,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 - Persistent Instructions: `AGENTS.md`
 - User Scope Instructions: `User Rules (global to your Cursor environment; not stored on the file system)`
 - Directory / Path Scope Instructions: `.cursor/rules/*.mdc`
-- Slash Commands: `.cursor/commands/*.md`
+- Slash Commands: `.cursor/skills/<name>/SKILL.md`
 - Custom Agents: `.cursor/agents/*.md`
 - Permissions & Guardrails: `Settings > Agents > Approvals & Execution, .cursorignore, permissions.json, sandbox.json`
 - Lifecycle Hooks: `.cursor/hooks.json`
@@ -541,6 +554,7 @@ description: Explain a failing test and suggest the smallest fix. Use when a tes
 | Claude Code | .claude/skills/<name>/SKILL.md (also ~/.claude/skills/<name>/SKILL.md for personal skills) | [Provider documentation](https://code.claude.com/docs/en/skills) |
 | Cursor | .cursor/skills/<name>/SKILL.md (also discovers .agents/skills, .claude/skills, .codex/skills, and their ~/ personal equivalents) | [Provider documentation](https://cursor.com/docs/skills) |
 | OpenAI Codex | .agents/skills/<name>/SKILL.md (repo scope, up to repo root); personal: ~/.agents/skills; admin: /etc/codex/skills | [Provider documentation](https://developers.openai.com/codex/build-skills) |
+| Gemini CLI | .gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 
 ### 2. Understanding the Spec
 
@@ -1368,6 +1382,7 @@ Give your agent the commands and conventions it needs for the repository:
 | Claude Code | Project memory file with @imports | ./CLAUDE.md, ./.claude/CLAUDE.md | [Provider documentation](https://code.claude.com/docs/en/memory) |
 | Cursor | Project instructions file | AGENTS.md | [Provider documentation](https://cursor.com/docs/context/rules) |
 | OpenAI Codex | Project AGENTS.md file with hierarchical loading | AGENTS.md, AGENTS.override.md | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
+| Gemini CLI | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | GEMINI.md; context.fileName in .gemini/settings.json | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 
 ### 2. What Agent Instructions Do
 
@@ -1448,6 +1463,7 @@ Keep personal preferences separate from the project instructions shared with you
 | Claude Code | User-level memory and config | ~/.claude/CLAUDE.md | [Provider documentation](https://code.claude.com/docs/en/memory) |
 | Cursor | User-level settings and preferences | User Rules (global to your Cursor environment; not stored on the file system) | [Provider documentation](https://cursor.com/docs/skills) |
 | OpenAI Codex | User-level AGENTS.md with override precedence | ~/.codex/AGENTS.md, ~/.codex/AGENTS.override.md | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
+| Gemini CLI | User context supplies default instructions across projects and is loaded before workspace context. | ~/.gemini/GEMINI.md | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 
 **Recommendation:** If your assistants support `AGENTS.md`, start there for shared team instructions.
 Add provider-specific files only when you need unique capabilities such as Claude imports,
@@ -2242,6 +2258,18 @@ claude mcp list
 url = "https://api.githubcopilot.com/mcp/"
 ```
 
+**Gemini CLI — `.gemini/settings.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 2. What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that connects AI applications
@@ -2421,6 +2449,18 @@ claude mcp list
 url = "https://api.githubcopilot.com/mcp/"
 ```
 
+**Gemini CLI — `.gemini/settings.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 6. Configuration Scopes
 
 MCP servers can be configured at different levels—personal, project, or organization-wide.
@@ -2463,6 +2503,15 @@ MCP servers can be configured at different levels—personal, project, or organi
 
 [Official OpenAI Codex documentation](https://developers.openai.com/codex/extend/mcp)
 
+**Gemini CLI:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Project | `.gemini/settings.json` | This project only |
+| User | `~/.gemini/settings.json` | All sessions for the current user |
+
+[Official Gemini CLI documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md)
+
 ### 7. Check Your Provider Details
 
 | Provider | Implementation | Documented location | Support | Source |
@@ -2471,6 +2520,7 @@ MCP servers can be configured at different levels—personal, project, or organi
 | Claude Code | MCP servers and tool calling | .mcp.json or ~/.claude.json | full | [Provider documentation](https://code.claude.com/docs/en/mcp) |
 | Cursor | MCP servers with stdio, SSE, and Streamable HTTP transports | .cursor/mcp.json, ~/.cursor/mcp.json | full | [Provider documentation](https://cursor.com/docs/context/mcp) |
 | OpenAI Codex | MCP servers with stdio and Streamable HTTP transports | ~/.codex/config.toml, .codex/config.toml | full | [Provider documentation](https://developers.openai.com/codex/extend/mcp) |
+| Gemini CLI | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | .gemini/settings.json, ~/.gemini/settings.json | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 
 ### 8. Security Considerations
 
@@ -2814,7 +2864,7 @@ can never drift apart.
 
 ## GitHub Copilot
 
-Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 12 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -2829,7 +2879,7 @@ Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 12 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Skills / Workflows | full | Skill modules in skills directory | `.github/skills/<name>/SKILL.md (also .claude/skills, .agents/skills; personal: ~/.copilot/skills, ~/.agents/skills)` | [Provider documentation](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Slash Commands | full | Prompt files invoked via / commands | `.github/prompts/*.prompt.md` | — |
+| Slash Commands | partial | Prompt files are in public preview and available only in VS Code, Visual Studio, and JetBrains IDEs. In VS Code, invoke them with / in Copilot Chat. | `.github/prompts/*.prompt.md` | [Provider documentation](https://docs.github.com/en/copilot/tutorials/customization-library/prompt-files/your-first-prompt-file) |
 
 ### Tools & Context
 
@@ -2866,7 +2916,7 @@ Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 12 of 13 c
 
 ## Claude Code
 
-Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 12 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -2881,7 +2931,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 12 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Skills / Workflows | full | Skill modules in .claude directory | `.claude/skills/<name>/SKILL.md (also ~/.claude/skills/<name>/SKILL.md for personal skills)` | [Provider documentation](https://code.claude.com/docs/en/skills) |
-| Slash Commands | full | Command files with frontmatter and $ARGUMENTS | `.claude/commands/*.md` | — |
+| Slash Commands | full | Custom commands have been merged into skills and are invoked with /skill-name (the skill folder name becomes the command). Existing .claude/commands/ files keep working. | `.claude/skills/<name>/SKILL.md (legacy: .claude/commands/*.md)` | [Provider documentation](https://code.claude.com/docs/en/skills) |
 
 ### Tools & Context
 
@@ -2918,7 +2968,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 12 of 13 c
 
 ## Cursor
 
-Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 10 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 11 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -2933,7 +2983,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 10 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Skills / Workflows | full | Skill modules as portable, reusable packages | `.cursor/skills/<name>/SKILL.md (also discovers .agents/skills, .claude/skills, .codex/skills, and their ~/ personal equivalents)` | [Provider documentation](https://cursor.com/docs/skills) |
-| Slash Commands | full | Custom commands with parameters and reusable workflows | `.cursor/commands/*.md` | — |
+| Slash Commands | full | Slash commands are skills with disable-model-invocation: true. The built-in /migrate-to-skills skill converts existing user-level and workspace-level slash commands into skills, preserving explicit invocation. | `.cursor/skills/<name>/SKILL.md` | [Provider documentation](https://cursor.com/docs/skills) |
 
 ### Tools & Context
 
@@ -3019,4 +3069,56 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Verification / Evals | full | Shell tool for running tests/lint in agent mode | `Codex CLI` | [Provider documentation](https://developers.openai.com/codex/cli) |
+
+## Gemini CLI
+
+Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
+
+### Instructions
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Persistent Instructions | full | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | `GEMINI.md; context.fileName in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+| User Scope Instructions | full | User context supplies default instructions across projects and is loaded before workspace context. | `~/.gemini/GEMINI.md` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+| Directory / Path Scope Instructions | full | When a tool accesses a file or directory, the CLI scans its directory and ancestors up to a trusted root for context files. | `subdir/GEMINI.md` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+
+### Procedures
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Skills / Workflows | full | On-demand Agent Skills. Workspace skills take precedence over user skills; within either tier, the .agents alias wins for matching names. | `.gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
+| Slash Commands | full | TOML custom commands save reusable prompts. Project commands override user commands with the same name. | `.gemini/commands/*.toml, ~/.gemini/commands/*.toml` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/custom-commands.md) |
+
+### Tools & Context
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Tool Integrations (MCP) | full | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | `.gemini/settings.json, ~/.gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
+
+### Delegation
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Agent Mode | partial | The main agent can delegate matching tasks to specialized subagents exposed as tools. | `Gemini CLI session` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
+| Custom Agents | full | Custom subagents use Markdown with YAML frontmatter to set their role, model, and tool access. | `.gemini/agents/*.md, ~/.gemini/agents/*.md` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
+
+### Control & Approval
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Permissions & Guardrails | full | A BeforeTool command hook can deny a tool call and return a reason. | `hooks in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
+| Lifecycle Hooks | full | Command hooks run on events such as SessionStart, BeforeTool, and AfterAgent. | `hooks in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
+| Runtime Sandbox | full | The tools.sandbox setting is evaluated before .env files are loaded. | `tools.sandbox in settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
+
+### Distribution
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Configuration Distribution | full | Installable extensions bundle prompts, MCP servers, custom commands, themes, hooks, subagents, and skills. | `gemini extensions install (GitHub repository or local path)` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/index.md) |
+
+### Verification & Observability
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Verification / Evals | full | An AfterAgent command hook can check the final response and trigger a retry if required content is missing. | `hooks.AfterAgent in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 

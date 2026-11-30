@@ -40,6 +40,7 @@ Give your agent the commands and conventions it needs for the repository:
 | Claude Code | Project memory file with @imports | ./CLAUDE.md, ./.claude/CLAUDE.md | [Provider documentation](https://code.claude.com/docs/en/memory) |
 | Cursor | Project instructions file | AGENTS.md | [Provider documentation](https://cursor.com/docs/context/rules) |
 | OpenAI Codex | Project AGENTS.md file with hierarchical loading | AGENTS.md, AGENTS.override.md | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
+| Gemini CLI | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | GEMINI.md; context.fileName in .gemini/settings.json | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 
 ### 2. What Agent Instructions Do
 
@@ -120,6 +121,7 @@ Keep personal preferences separate from the project instructions shared with you
 | Claude Code | User-level memory and config | ~/.claude/CLAUDE.md | [Provider documentation](https://code.claude.com/docs/en/memory) |
 | Cursor | User-level settings and preferences | User Rules (global to your Cursor environment; not stored on the file system) | [Provider documentation](https://cursor.com/docs/skills) |
 | OpenAI Codex | User-level AGENTS.md with override precedence | ~/.codex/AGENTS.md, ~/.codex/AGENTS.override.md | [Provider documentation](https://developers.openai.com/codex/agent-configuration/agents-md) |
+| Gemini CLI | User context supplies default instructions across projects and is loaded before workspace context. | ~/.gemini/GEMINI.md | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 
 **Recommendation:** If your assistants support `AGENTS.md`, start there for shared team instructions.
 Add provider-specific files only when you need unique capabilities such as Claude imports,

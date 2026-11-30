@@ -7,7 +7,7 @@ can never drift apart.
 
 ## GitHub Copilot
 
-Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 12 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -22,7 +22,7 @@ Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 12 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Skills / Workflows | full | Skill modules in skills directory | `.github/skills/<name>/SKILL.md (also .claude/skills, .agents/skills; personal: ~/.copilot/skills, ~/.agents/skills)` | [Provider documentation](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Slash Commands | full | Prompt files invoked via / commands | `.github/prompts/*.prompt.md` | — |
+| Slash Commands | partial | Prompt files are in public preview and available only in VS Code, Visual Studio, and JetBrains IDEs. In VS Code, invoke them with / in Copilot Chat. | `.github/prompts/*.prompt.md` | [Provider documentation](https://docs.github.com/en/copilot/tutorials/customization-library/prompt-files/your-first-prompt-file) |
 
 ### Tools & Context
 
@@ -59,7 +59,7 @@ Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 12 of 13 c
 
 ## Claude Code
 
-Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 12 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -74,7 +74,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 12 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Skills / Workflows | full | Skill modules in .claude directory | `.claude/skills/<name>/SKILL.md (also ~/.claude/skills/<name>/SKILL.md for personal skills)` | [Provider documentation](https://code.claude.com/docs/en/skills) |
-| Slash Commands | full | Command files with frontmatter and $ARGUMENTS | `.claude/commands/*.md` | — |
+| Slash Commands | full | Custom commands have been merged into skills and are invoked with /skill-name (the skill folder name becomes the command). Existing .claude/commands/ files keep working. | `.claude/skills/<name>/SKILL.md (legacy: .claude/commands/*.md)` | [Provider documentation](https://code.claude.com/docs/en/skills) |
 
 ### Tools & Context
 
@@ -111,7 +111,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 12 of 13 c
 
 ## Cursor
 
-Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 10 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 11 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -126,7 +126,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 10 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Skills / Workflows | full | Skill modules as portable, reusable packages | `.cursor/skills/<name>/SKILL.md (also discovers .agents/skills, .claude/skills, .codex/skills, and their ~/ personal equivalents)` | [Provider documentation](https://cursor.com/docs/skills) |
-| Slash Commands | full | Custom commands with parameters and reusable workflows | `.cursor/commands/*.md` | — |
+| Slash Commands | full | Slash commands are skills with disable-model-invocation: true. The built-in /migrate-to-skills skill converts existing user-level and workspace-level slash commands into skills, preserving explicit invocation. | `.cursor/skills/<name>/SKILL.md` | [Provider documentation](https://cursor.com/docs/skills) |
 
 ### Tools & Context
 
@@ -212,4 +212,56 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Verification / Evals | full | Shell tool for running tests/lint in agent mode | `Codex CLI` | [Provider documentation](https://developers.openai.com/codex/cli) |
+
+## Gemini CLI
+
+Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
+
+### Instructions
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Persistent Instructions | full | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | `GEMINI.md; context.fileName in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+| User Scope Instructions | full | User context supplies default instructions across projects and is loaded before workspace context. | `~/.gemini/GEMINI.md` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+| Directory / Path Scope Instructions | full | When a tool accesses a file or directory, the CLI scans its directory and ancestors up to a trusted root for context files. | `subdir/GEMINI.md` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
+
+### Procedures
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Skills / Workflows | full | On-demand Agent Skills. Workspace skills take precedence over user skills; within either tier, the .agents alias wins for matching names. | `.gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
+| Slash Commands | full | TOML custom commands save reusable prompts. Project commands override user commands with the same name. | `.gemini/commands/*.toml, ~/.gemini/commands/*.toml` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/custom-commands.md) |
+
+### Tools & Context
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Tool Integrations (MCP) | full | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | `.gemini/settings.json, ~/.gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
+
+### Delegation
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Agent Mode | partial | The main agent can delegate matching tasks to specialized subagents exposed as tools. | `Gemini CLI session` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
+| Custom Agents | full | Custom subagents use Markdown with YAML frontmatter to set their role, model, and tool access. | `.gemini/agents/*.md, ~/.gemini/agents/*.md` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
+
+### Control & Approval
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Permissions & Guardrails | full | A BeforeTool command hook can deny a tool call and return a reason. | `hooks in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
+| Lifecycle Hooks | full | Command hooks run on events such as SessionStart, BeforeTool, and AfterAgent. | `hooks in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
+| Runtime Sandbox | full | The tools.sandbox setting is evaluated before .env files are loaded. | `tools.sandbox in settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
+
+### Distribution
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Configuration Distribution | full | Installable extensions bundle prompts, MCP servers, custom commands, themes, hooks, subagents, and skills. | `gemini extensions install (GitHub repository or local path)` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/index.md) |
+
+### Verification & Observability
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Verification / Evals | full | An AfterAgent command hook can check the final response and trigger a retry if required content is missing. | `hooks.AfterAgent in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 

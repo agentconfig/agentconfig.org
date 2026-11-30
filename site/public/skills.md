@@ -39,6 +39,7 @@ description: Explain a failing test and suggest the smallest fix. Use when a tes
 | Claude Code | .claude/skills/<name>/SKILL.md (also ~/.claude/skills/<name>/SKILL.md for personal skills) | [Provider documentation](https://code.claude.com/docs/en/skills) |
 | Cursor | .cursor/skills/<name>/SKILL.md (also discovers .agents/skills, .claude/skills, .codex/skills, and their ~/ personal equivalents) | [Provider documentation](https://cursor.com/docs/skills) |
 | OpenAI Codex | .agents/skills/<name>/SKILL.md (repo scope, up to repo root); personal: ~/.agents/skills; admin: /etc/codex/skills | [Provider documentation](https://developers.openai.com/codex/build-skills) |
+| Gemini CLI | .gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 
 ### 2. Understanding the Spec
 

@@ -61,6 +61,18 @@ claude mcp list
 url = "https://api.githubcopilot.com/mcp/"
 ```
 
+**Gemini CLI — `.gemini/settings.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 2. What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that connects AI applications
@@ -240,6 +252,18 @@ claude mcp list
 url = "https://api.githubcopilot.com/mcp/"
 ```
 
+**Gemini CLI — `.gemini/settings.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 6. Configuration Scopes
 
 MCP servers can be configured at different levels—personal, project, or organization-wide.
@@ -282,6 +306,15 @@ MCP servers can be configured at different levels—personal, project, or organi
 
 [Official OpenAI Codex documentation](https://developers.openai.com/codex/extend/mcp)
 
+**Gemini CLI:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Project | `.gemini/settings.json` | This project only |
+| User | `~/.gemini/settings.json` | All sessions for the current user |
+
+[Official Gemini CLI documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md)
+
 ### 7. Check Your Provider Details
 
 | Provider | Implementation | Documented location | Support | Source |
@@ -290,6 +323,7 @@ MCP servers can be configured at different levels—personal, project, or organi
 | Claude Code | MCP servers and tool calling | .mcp.json or ~/.claude.json | full | [Provider documentation](https://code.claude.com/docs/en/mcp) |
 | Cursor | MCP servers with stdio, SSE, and Streamable HTTP transports | .cursor/mcp.json, ~/.cursor/mcp.json | full | [Provider documentation](https://cursor.com/docs/context/mcp) |
 | OpenAI Codex | MCP servers with stdio and Streamable HTTP transports | ~/.codex/config.toml, .codex/config.toml | full | [Provider documentation](https://developers.openai.com/codex/extend/mcp) |
+| Gemini CLI | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | .gemini/settings.json, ~/.gemini/settings.json | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 
 ### 8. Security Considerations
 
