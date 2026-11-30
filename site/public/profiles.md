@@ -249,7 +249,7 @@ Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Permissions & Guardrails | full | A BeforeTool command hook can deny a tool call and return a reason. | `hooks in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
+| Permissions & Guardrails | full | general.defaultApprovalMode sets the tool approval mode (default, auto_edit, or plan); tools.core restricts built-in tools to an allowlist, tools.allowed lets named tools skip confirmation, tools.confirmationRequired always asks for confirmation for named tools, and tools.exclude hides named tools from discovery. Use policyPaths to load policy files; a BeforeTool command hook can still deny a tool call and return a reason. | `general.defaultApprovalMode and tools.* in .gemini/settings.json; policyPaths; hooks` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | Lifecycle Hooks | full | Command hooks run on events such as SessionStart, BeforeTool, and AfterAgent. | `hooks in .gemini/settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 | Runtime Sandbox | full | The tools.sandbox setting is evaluated before .env files are loaded. | `tools.sandbox in settings.json` | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 
