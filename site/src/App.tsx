@@ -4,6 +4,7 @@ import { Hero } from '@/components/Hero'
 import { Section } from '@/components/Section'
 import { FileTreeSection } from '@/components/FileTree'
 import { PrimitiveCardsSection } from '@/components/PrimitiveCards'
+import { StandardsSection } from '@/components/StandardsSection'
 import { ProviderComparisonSection } from '@/components/ProviderComparison'
 import { ScopeModelSection } from '@/components/ScopeModel'
 import { ProviderStarter } from '@/components/GuidePage'
@@ -43,6 +44,14 @@ export function App(): VNode {
         description="See exactly where AI primitive files live in your project. Click on any file to learn more about its purpose and how to configure it."
       >
         <FileTreeSection />
+      </Section>
+
+      <Section
+        id="standards"
+        title="Shared Standards"
+        description="Start with the open standards most agents read; the comparison below covers how each provider differs"
+      >
+        <StandardsSection />
       </Section>
 
       <Section
