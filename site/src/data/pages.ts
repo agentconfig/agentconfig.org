@@ -43,7 +43,7 @@ export const pages: readonly PageMeta[] = [
   {
     slug: 'agents',
     title: 'Agent Instructions',
-    description: 'Project instruction files and provider-specific locations for GitHub Copilot, Claude Code, Cursor, and OpenAI Codex',
+    description: 'Project instruction files and provider-specific locations for GitHub Copilot, Claude Code, Cursor, OpenAI Codex, and Gemini CLI',
     features: 'Progressive agent instruction guide with provider-aware examples',
     dataFile: 'agentsTutorial.ts',
     mdFile: 'agents.md',

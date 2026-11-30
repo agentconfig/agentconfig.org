@@ -274,7 +274,7 @@ export function MCPPage(): VNode {
               <section id="provider-comparison" className="scroll-mt-24 mb-16">
                 <h2 className="text-3xl font-bold mb-4">7. Check Your Provider Details</h2>
                 <p className="text-lg text-muted-foreground mb-6">
-                  GitHub Copilot, Claude Code, Cursor, and Codex all support MCP, but their configuration files, transports, discovery, and approval controls differ.
+                  GitHub Copilot, Claude Code, Cursor, Codex, and Gemini CLI all support MCP, but their configuration files, transports, discovery, and approval controls differ.
                 </p>
                 <ProviderPrimitiveTabs
                   primitiveId="tool-integrations"
