@@ -101,6 +101,18 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**Google Antigravity — `.agents/mcp_config.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 2. What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that connects AI applications
@@ -320,6 +332,18 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**Google Antigravity — `.agents/mcp_config.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 6. Configuration Scopes
 
 MCP servers can be configured at different levels—personal, project, or organization-wide.
@@ -389,6 +413,15 @@ MCP servers can be configured at different levels—personal, project, or organi
 
 [Official JetBrains Junie documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html)
 
+**Google Antigravity:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Workspace | `.agents/mcp_config.json` | This workspace only |
+| Global | `~/.gemini/config/mcp_config.json` | All projects for the current user |
+
+[Official Google Antigravity documentation](https://antigravity.google/docs/mcp)
+
 ### 7. Check Your Provider Details
 
 | Provider | Implementation | Documented location | Support | Source |
@@ -400,6 +433,7 @@ MCP servers can be configured at different levels—personal, project, or organi
 | Gemini CLI | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | .gemini/settings.json, ~/.gemini/settings.json | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | OpenCode | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | mcp.servers in opencode.json(c) | full | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
 | JetBrains Junie | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | .junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+| Google Antigravity | Named mcpServers entries use command for local stdio or serverUrl (also url) for remote Streamable HTTP. | .agents/mcp_config.json; global: ~/.gemini/config/mcp_config.json | full | [Provider documentation](https://antigravity.google/docs/mcp) |
 
 ### 8. Security Considerations
 

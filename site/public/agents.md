@@ -43,6 +43,7 @@ Give your agent the commands and conventions it needs for the repository:
 | Gemini CLI | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | GEMINI.md; context.fileName in .gemini/settings.json | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | OpenCode | AGENTS.md supplies persistent project guidance. Configured instruction files load after discovered AGENTS.md files. | AGENTS.md; instructions in opencode.json(c) | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | JetBrains Junie | Junie CLI checks .junie/AGENTS.md first, then root AGENTS.md together with .junie/playbook.md and .junie/rules/*.md if present, then the legacy guidelines locations. | .junie/AGENTS.md or root AGENTS.md (legacy: .junie/guidelines.md or .junie/guidelines/) | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| Google Antigravity | Antigravity loads plain Markdown instructions without frontmatter from the workspace and its parents up to the repository root. Discovered rules are cumulative. | AGENTS.md or GEMINI.md, directly in those directories or under their .agents/ | [Provider documentation](https://antigravity.google/docs/rules) |
 
 ### 2. What Agent Instructions Do
 
@@ -126,6 +127,7 @@ Keep personal preferences separate from the project instructions shared with you
 | Gemini CLI | User context supplies default instructions across projects and is loaded before workspace context. | ~/.gemini/GEMINI.md | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | OpenCode | Global AGENTS.md supplies guidance across projects and loads before project AGENTS.md files. | ~/.config/opencode/AGENTS.md | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | JetBrains Junie | Junie CLI applies global guidelines across projects. Project guidelines take precedence on conflicts, and identical global and project content is used only once. | ~/.junie/AGENTS.md | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| Google Antigravity | Standalone global rule files are always active across projects. Modular global rules require YAML frontmatter. | AGENTS.md or GEMINI.md in ~/.gemini/ or ~/.gemini/config/; modular rules: ~/.gemini/config/rules/*.md | [Provider documentation](https://antigravity.google/docs/rules) |
 
 **Recommendation:** If your assistants support `AGENTS.md`, start there for shared team instructions.
 Add provider-specific files only when you need unique capabilities such as Claude imports,

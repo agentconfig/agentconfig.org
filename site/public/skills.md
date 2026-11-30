@@ -42,6 +42,7 @@ description: Explain a failing test and suggest the smallest fix. Use when a tes
 | Gemini CLI | .gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 | OpenCode | .opencode/skills/<id>/SKILL.md; user: ~/.config/opencode/skills/<id>/SKILL.md | [Provider documentation](https://opencode.ai/docs/skills/) |
 | JetBrains Junie | .junie/skills/<name>/SKILL.md; user: ~/.junie/skills/<name>/SKILL.md; also .agents/skills/ in trusted projects and ~/.agents/skills/ | [Provider documentation](https://www.jetbrains.com/help/junie/agent-skills.html) |
+| Google Antigravity | .agents/skills/<name>/SKILL.md (legacy: .agent/skills/); global: ~/.gemini/config/skills/<name>/SKILL.md (IDE legacy: ~/.gemini/antigravity/skills/) | [Provider documentation](https://antigravity.google/docs/skills) |
 
 ### 2. Understanding the Spec
 

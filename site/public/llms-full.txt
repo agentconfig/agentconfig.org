@@ -68,6 +68,7 @@ A durable set of norms that define "good" for your project.
 | gemini | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | `GEMINI.md; context.fileName in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | opencode | AGENTS.md supplies persistent project guidance. Configured instruction files load after discovered AGENTS.md files. | `AGENTS.md; instructions in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | junie | Junie CLI checks .junie/AGENTS.md first, then root AGENTS.md together with .junie/playbook.md and .junie/rules/*.md if present, then the legacy guidelines locations. | `.junie/AGENTS.md or root AGENTS.md (legacy: .junie/guidelines.md or .junie/guidelines/)` | full | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| antigravity | Antigravity loads plain Markdown instructions without frontmatter from the workspace and its parents up to the repository root. Discovered rules are cumulative. | `AGENTS.md or GEMINI.md, directly in those directories or under their .agents/` | full | [Provider documentation](https://antigravity.google/docs/rules) |
 
 ---
 
@@ -97,6 +98,7 @@ User-level preferences that apply across all projects.
 | gemini | User context supplies default instructions across projects and is loaded before workspace context. | `~/.gemini/GEMINI.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | opencode | Global AGENTS.md supplies guidance across projects and loads before project AGENTS.md files. | `~/.config/opencode/AGENTS.md` | full | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | junie | Junie CLI applies global guidelines across projects. Project guidelines take precedence on conflicts, and identical global and project content is used only once. | `~/.junie/AGENTS.md` | full | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| antigravity | Standalone global rule files are always active across projects. Modular global rules require YAML frontmatter. | `AGENTS.md or GEMINI.md in ~/.gemini/ or ~/.gemini/config/; modular rules: ~/.gemini/config/rules/*.md` | full | [Provider documentation](https://antigravity.google/docs/rules) |
 
 ---
 
@@ -126,6 +128,7 @@ Instructions that apply only to specific file paths.
 | gemini | When a tool accesses a file or directory, the CLI scans its directory and ancestors up to a trusted root for context files. | `subdir/GEMINI.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | opencode | Reading a file or listing a directory below the workspace discovers nested AGENTS.md files between that target and the workspace. | `subdir/AGENTS.md` | full | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | junie | No dedicated directory- or path-scoped instructions are documented. Junie CLI combines .junie/rules/*.md with root AGENTS.md as project guidance, not as rules matched to individual paths. | `No documented path-scoped location` | diy | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| antigravity | Use trigger: glob and a globs list in rule frontmatter for file-pattern activation. Editing files below the workspace does not discover rules from those subfolders. | `.agents/rules/*.md (legacy: .agent/rules/*.md)` | full | [Provider documentation](https://antigravity.google/docs/rules) |
 
 ---
 
@@ -157,6 +160,7 @@ Reusable multi-step procedures for common tasks.
 | gemini | On-demand Agent Skills. Workspace skills take precedence over user skills; within either tier, the .agents alias wins for matching names. | `.gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 | opencode | Reusable skills discovered from Markdown. The skill tool loads the body by ID when needed. | `.opencode/skills/<id>/SKILL.md; user: ~/.config/opencode/skills/<id>/SKILL.md` | full | [Provider documentation](https://opencode.ai/docs/skills/) |
 | junie | Junie CLI loads relevant skills on demand. You can also invoke an enabled skill with /<skill-name> or reference it with $<skill-name>. | `.junie/skills/<name>/SKILL.md; user: ~/.junie/skills/<name>/SKILL.md; also .agents/skills/ in trusted projects and ~/.agents/skills/` | full | [Provider documentation](https://www.jetbrains.com/help/junie/agent-skills.html) |
+| antigravity | Antigravity loads reusable SKILL.md instructions on demand. In the App, skills can also be invoked as /<skill-name>. | `.agents/skills/<name>/SKILL.md (legacy: .agent/skills/); global: ~/.gemini/config/skills/<name>/SKILL.md (IDE legacy: ~/.gemini/antigravity/skills/)` | full | [Provider documentation](https://antigravity.google/docs/skills) |
 
 ---
 
@@ -186,6 +190,7 @@ Repeatable prompts invoked via / commands.
 | gemini | TOML custom commands save reusable prompts. Project commands override user commands with the same name. | `.gemini/commands/*.toml, ~/.gemini/commands/*.toml` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/custom-commands.md) |
 | opencode | Markdown prompt templates become reusable slash commands. Commands can also be defined in JSON or JSONC. | `.opencode/commands/<name>.md, ~/.config/opencode/commands/<name>.md; commands in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/commands/) |
 | junie | Markdown prompt files define reusable Junie CLI slash commands with optional YAML frontmatter and named arguments. | `.junie/commands/<name>.md; user: ~/.junie/commands/<name>.md` | full | [Provider documentation](https://www.jetbrains.com/help/junie/custom-slash-commands.html) |
+| antigravity | Reusable skills can be invoked as /<skill-name> in the App. The interactive CLI automatically turns defined skills into slash commands. | `.agents/skills/<name>/SKILL.md (legacy: .agent/skills/); global: ~/.gemini/config/skills/<name>/SKILL.md` | full | [Provider documentation](https://antigravity.google/docs/skills) |
 
 ---
 
@@ -217,6 +222,7 @@ External tools for retrieving facts and taking actions.
 | gemini | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | `.gemini/settings.json, ~/.gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | opencode | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | `mcp.servers in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
 | junie | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | `.junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json` | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+| antigravity | Named mcpServers entries use command for local stdio or serverUrl (also url) for remote Streamable HTTP. | `.agents/mcp_config.json; global: ~/.gemini/config/mcp_config.json` | full | [Provider documentation](https://antigravity.google/docs/mcp) |
 
 ---
 
@@ -248,6 +254,7 @@ Multi-step execution with planning and tool use.
 | gemini | The main agent can delegate matching tasks to specialized subagents exposed as tools. | `Gemini CLI session` | partial | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
 | opencode | Build is the default coding agent. Set default_agent to choose a different primary agent for sessions without a selection. | `default_agent in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/agents/) |
 | junie | Junie CLI can delegate matching tasks to subagents. To run a custom agent as the main agent for regular prompts, use --agent, which locks the session to Classic mode. | `Junie CLI --agent <name>` | partial | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-subagents.html) |
+| antigravity | Antigravity CLI execution modes control how the agent edits files and runs commands. Plan mode analyzes the codebase and outlines a plan before edits. | `agentMode in ~/.gemini/antigravity-cli/settings.json; /config or --mode` | full | [Provider documentation](https://antigravity.google/docs/agent-settings) |
 
 ---
 
@@ -277,6 +284,7 @@ Specialized agent personas with specific roles and permissions.
 | gemini | Custom subagents use Markdown with YAML frontmatter to set their role, model, and tool access. | `.gemini/agents/*.md, ~/.gemini/agents/*.md` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md) |
 | opencode | Markdown agents define a system prompt in the body and can set a mode, model, and permissions in frontmatter. | `.opencode/agents/<name>.md, ~/.config/opencode/agents/<name>.md; agents in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/agents/) |
 | junie | Junie CLI delegates matching tasks to Markdown subagents. The body defines the prompt, and optional YAML frontmatter can configure model and tool access. | `.junie/agents/*.md or .agents/*.md; user: ~/.junie/agents/*.md or ~/.agents/*.md` | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-subagents.html) |
+| antigravity | Define custom agents with specialized system instructions and tool permissions. Use /agents in the CLI to select an agent or monitor background subagents. | `.agents/agents/<name>/agent.md; global: ~/.gemini/config/agents/<name>/agent.md` | full | [Provider documentation](https://antigravity.google/docs/cli-commands-agents) |
 
 ---
 
@@ -308,6 +316,7 @@ Explicit constraints on what the AI can do.
 | gemini | A BeforeTool command hook can deny a tool call and return a reason. | `hooks in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 | opencode | Ordered rules allow, deny, or ask for approval based on the action and resource. The last matching rule wins. | `permissions in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/permissions/) |
 | junie | Use root .aiignore to restrict access to files and folders. The IDE plugin Action Allowlist exempts configured sensitive actions from approval; its MCP rule applies to all MCP tools, not selected tools. | `.aiignore; IDE plugin Action Allowlist` | full | [Provider documentation](https://www.jetbrains.com/help/junie/action-allowlist.html) |
+| antigravity | In the App, allow, deny, and ask rules take precedence over the permission preset. In the CLI, toolPermission configures the baseline tool approval policy outside auto mode and supports strict and always-proceed overrides. | `App Permission Preset; toolPermission in ~/.gemini/antigravity-cli/settings.json` | full | [Provider documentation](https://antigravity.google/docs/agent-settings) |
 
 ---
 
@@ -337,6 +346,7 @@ Code that runs before/after AI tool execution.
 | gemini | Command hooks run on events such as SessionStart, BeforeTool, and AfterAgent. | `hooks in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 | opencode | OpenCode plugins can provide lifecycle hooks. | `.opencode/plugins/, ~/.config/opencode/plugins/; plugins in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/plugins/) |
 | junie | Early Access CLI hooks can run commands at lifecycle events. Project-local hooks are ignored by default; pass the file explicitly to enable them. | `hooks in ~/.junie/config.json or a file passed with --config-location; installed extension: hooks/hooks.json` | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
+| antigravity | Configure shell commands for lifecycle events such as PreToolUse, PostToolUse, and Stop. Commands receive event context as JSON on stdin. | `.agents/hooks.json; global: ~/.gemini/config/hooks.json; plugin: hooks.json at the plugin root` | full | [Provider documentation](https://antigravity.google/docs/hooks) |
 
 ---
 
@@ -366,6 +376,7 @@ Execution boundaries that constrain what agent actions can do.
 | gemini | The tools.sandbox setting is evaluated before .env files are loaded. | `tools.sandbox in settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | opencode | Rules can restrict shell commands and access to external directories, but shell commands run with the host user’s filesystem, process, and network authority. | `shell and external_directory rules in permissions in opencode.json(c)` | partial | [Provider documentation](https://opencode.ai/docs/permissions/) |
 | junie | In untrusted projects, Junie CLI starts user-scope local MCP servers from an isolated directory or Junie Home outside the project. This documents a working-directory boundary, not a general filesystem or network sandbox. | `User-scope local servers in ~/.junie/mcp/mcp.json` | partial | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+| antigravity | The CLI terminal sandbox isolates agent shell commands at the OS level. Where available, it is enabled automatically in auto mode and off by default in other modes. | `enableTerminalSandbox in ~/.gemini/antigravity-cli/settings.json or --sandbox` | full | [Provider documentation](https://antigravity.google/docs/agent-settings) |
 
 ---
 
@@ -401,6 +412,7 @@ How shared agent configuration is packaged, installed, and governed.
 | gemini | Installable extensions bundle prompts, MCP servers, custom commands, themes, hooks, subagents, and skills. | `gemini extensions install (GitHub repository or local path)` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/index.md) |
 | opencode | Configure npm or Git packages and local plugin directories. Exact package versions and full Git commit hashes pin a revision. | `plugins in opencode.json(c)` | full | [Provider documentation](https://opencode.ai/docs/plugins/) |
 | junie | Junie CLI extensions bundle skills, MCP servers, subagents, slash commands, guidelines, and hooks. Install them from marketplaces at project or user scope. | `/extensions; .junie/extensions.json or ~/.junie/extensions/extensions.json` | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-extensions.html) |
+| antigravity | Versioned plugins can bundle skills, MCP servers, agents, rules, and hooks. Validate locally with agy plugin validate and distribute through a GitHub repository or the Antigravity Marketplace. | `plugin.json or .antigravity-plugin/plugin.json in the plugin directory` | full | [Provider documentation](https://antigravity.google/docs/build-plugins) |
 
 ---
 
@@ -432,6 +444,7 @@ Checks that validate AI outputs before shipping.
 | gemini | An AfterAgent command hook can check the final response and trigger a retry if required content is missing. | `hooks.AfterAgent in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
 | opencode | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | diy | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | junie | An Early Access Stop hook can run checks and block submission. It does not run for chat-type tasks, and the hooks guide does not describe a dedicated eval runner. | `hooks.Stop in ~/.junie/config.json or a file passed with --config-location` | partial | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
+| antigravity | PostToolUse command hooks can run linters and capture diagnostics. The hooks guide does not document a dedicated eval runner. | `PostToolUse in .agents/hooks.json or ~/.gemini/config/hooks.json` | partial | [Provider documentation](https://antigravity.google/docs/hooks) |
 
 ---
 
@@ -583,6 +596,7 @@ description: Explain a failing test and suggest the smallest fix. Use when a tes
 | Gemini CLI | .gemini/skills, .agents/skills; user: ~/.gemini/skills, ~/.agents/skills | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 | OpenCode | .opencode/skills/<id>/SKILL.md; user: ~/.config/opencode/skills/<id>/SKILL.md | [Provider documentation](https://opencode.ai/docs/skills/) |
 | JetBrains Junie | .junie/skills/<name>/SKILL.md; user: ~/.junie/skills/<name>/SKILL.md; also .agents/skills/ in trusted projects and ~/.agents/skills/ | [Provider documentation](https://www.jetbrains.com/help/junie/agent-skills.html) |
+| Google Antigravity | .agents/skills/<name>/SKILL.md (legacy: .agent/skills/); global: ~/.gemini/config/skills/<name>/SKILL.md (IDE legacy: ~/.gemini/antigravity/skills/) | [Provider documentation](https://antigravity.google/docs/skills) |
 
 ### 2. Understanding the Spec
 
@@ -1413,6 +1427,7 @@ Give your agent the commands and conventions it needs for the repository:
 | Gemini CLI | GEMINI.md is the default context file. Add AGENTS.md to context.fileName to read shared instructions. | GEMINI.md; context.fileName in .gemini/settings.json | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | OpenCode | AGENTS.md supplies persistent project guidance. Configured instruction files load after discovered AGENTS.md files. | AGENTS.md; instructions in opencode.json(c) | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | JetBrains Junie | Junie CLI checks .junie/AGENTS.md first, then root AGENTS.md together with .junie/playbook.md and .junie/rules/*.md if present, then the legacy guidelines locations. | .junie/AGENTS.md or root AGENTS.md (legacy: .junie/guidelines.md or .junie/guidelines/) | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| Google Antigravity | Antigravity loads plain Markdown instructions without frontmatter from the workspace and its parents up to the repository root. Discovered rules are cumulative. | AGENTS.md or GEMINI.md, directly in those directories or under their .agents/ | [Provider documentation](https://antigravity.google/docs/rules) |
 
 ### 2. What Agent Instructions Do
 
@@ -1496,6 +1511,7 @@ Keep personal preferences separate from the project instructions shared with you
 | Gemini CLI | User context supplies default instructions across projects and is loaded before workspace context. | ~/.gemini/GEMINI.md | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) |
 | OpenCode | Global AGENTS.md supplies guidance across projects and loads before project AGENTS.md files. | ~/.config/opencode/AGENTS.md | [Provider documentation](https://opencode.ai/docs/instructions/) |
 | JetBrains Junie | Junie CLI applies global guidelines across projects. Project guidelines take precedence on conflicts, and identical global and project content is used only once. | ~/.junie/AGENTS.md | [Provider documentation](https://www.jetbrains.com/help/junie/guidelines-and-memory.html) |
+| Google Antigravity | Standalone global rule files are always active across projects. Modular global rules require YAML frontmatter. | AGENTS.md or GEMINI.md in ~/.gemini/ or ~/.gemini/config/; modular rules: ~/.gemini/config/rules/*.md | [Provider documentation](https://antigravity.google/docs/rules) |
 
 **Recommendation:** If your assistants support `AGENTS.md`, start there for shared team instructions.
 Add provider-specific files only when you need unique capabilities such as Claude imports,
@@ -2330,6 +2346,18 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**Google Antigravity — `.agents/mcp_config.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 2. What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that connects AI applications
@@ -2549,6 +2577,18 @@ url = "https://api.githubcopilot.com/mcp/"
 }
 ```
 
+**Google Antigravity — `.agents/mcp_config.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 6. Configuration Scopes
 
 MCP servers can be configured at different levels—personal, project, or organization-wide.
@@ -2618,6 +2658,15 @@ MCP servers can be configured at different levels—personal, project, or organi
 
 [Official JetBrains Junie documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html)
 
+**Google Antigravity:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Workspace | `.agents/mcp_config.json` | This workspace only |
+| Global | `~/.gemini/config/mcp_config.json` | All projects for the current user |
+
+[Official Google Antigravity documentation](https://antigravity.google/docs/mcp)
+
 ### 7. Check Your Provider Details
 
 | Provider | Implementation | Documented location | Support | Source |
@@ -2629,6 +2678,7 @@ MCP servers can be configured at different levels—personal, project, or organi
 | Gemini CLI | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | .gemini/settings.json, ~/.gemini/settings.json | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
 | OpenCode | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | mcp.servers in opencode.json(c) | full | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
 | JetBrains Junie | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | .junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+| Google Antigravity | Named mcpServers entries use command for local stdio or serverUrl (also url) for remote Streamable HTTP. | .agents/mcp_config.json; global: ~/.gemini/config/mcp_config.json | full | [Provider documentation](https://antigravity.google/docs/mcp) |
 
 ### 8. Security Considerations
 
@@ -3333,4 +3383,56 @@ Coverage: 13 primitives tracked — 9 full, 3 partial, 1 DIY/manual. 13 of 13 ci
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Verification / Evals | partial | An Early Access Stop hook can run checks and block submission. It does not run for chat-type tasks, and the hooks guide does not describe a dedicated eval runner. | `hooks.Stop in ~/.junie/config.json or a file passed with --config-location` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
+
+## Google Antigravity
+
+Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
+
+### Instructions
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Persistent Instructions | full | Antigravity loads plain Markdown instructions without frontmatter from the workspace and its parents up to the repository root. Discovered rules are cumulative. | `AGENTS.md or GEMINI.md, directly in those directories or under their .agents/` | [Provider documentation](https://antigravity.google/docs/rules) |
+| User Scope Instructions | full | Standalone global rule files are always active across projects. Modular global rules require YAML frontmatter. | `AGENTS.md or GEMINI.md in ~/.gemini/ or ~/.gemini/config/; modular rules: ~/.gemini/config/rules/*.md` | [Provider documentation](https://antigravity.google/docs/rules) |
+| Directory / Path Scope Instructions | full | Use trigger: glob and a globs list in rule frontmatter for file-pattern activation. Editing files below the workspace does not discover rules from those subfolders. | `.agents/rules/*.md (legacy: .agent/rules/*.md)` | [Provider documentation](https://antigravity.google/docs/rules) |
+
+### Procedures
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Skills / Workflows | full | Antigravity loads reusable SKILL.md instructions on demand. In the App, skills can also be invoked as /<skill-name>. | `.agents/skills/<name>/SKILL.md (legacy: .agent/skills/); global: ~/.gemini/config/skills/<name>/SKILL.md (IDE legacy: ~/.gemini/antigravity/skills/)` | [Provider documentation](https://antigravity.google/docs/skills) |
+| Slash Commands | full | Reusable skills can be invoked as /<skill-name> in the App. The interactive CLI automatically turns defined skills into slash commands. | `.agents/skills/<name>/SKILL.md (legacy: .agent/skills/); global: ~/.gemini/config/skills/<name>/SKILL.md` | [Provider documentation](https://antigravity.google/docs/skills) |
+
+### Tools & Context
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Tool Integrations (MCP) | full | Named mcpServers entries use command for local stdio or serverUrl (also url) for remote Streamable HTTP. | `.agents/mcp_config.json; global: ~/.gemini/config/mcp_config.json` | [Provider documentation](https://antigravity.google/docs/mcp) |
+
+### Delegation
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Agent Mode | full | Antigravity CLI execution modes control how the agent edits files and runs commands. Plan mode analyzes the codebase and outlines a plan before edits. | `agentMode in ~/.gemini/antigravity-cli/settings.json; /config or --mode` | [Provider documentation](https://antigravity.google/docs/agent-settings) |
+| Custom Agents | full | Define custom agents with specialized system instructions and tool permissions. Use /agents in the CLI to select an agent or monitor background subagents. | `.agents/agents/<name>/agent.md; global: ~/.gemini/config/agents/<name>/agent.md` | [Provider documentation](https://antigravity.google/docs/cli-commands-agents) |
+
+### Control & Approval
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Permissions & Guardrails | full | In the App, allow, deny, and ask rules take precedence over the permission preset. In the CLI, toolPermission configures the baseline tool approval policy outside auto mode and supports strict and always-proceed overrides. | `App Permission Preset; toolPermission in ~/.gemini/antigravity-cli/settings.json` | [Provider documentation](https://antigravity.google/docs/agent-settings) |
+| Lifecycle Hooks | full | Configure shell commands for lifecycle events such as PreToolUse, PostToolUse, and Stop. Commands receive event context as JSON on stdin. | `.agents/hooks.json; global: ~/.gemini/config/hooks.json; plugin: hooks.json at the plugin root` | [Provider documentation](https://antigravity.google/docs/hooks) |
+| Runtime Sandbox | full | The CLI terminal sandbox isolates agent shell commands at the OS level. Where available, it is enabled automatically in auto mode and off by default in other modes. | `enableTerminalSandbox in ~/.gemini/antigravity-cli/settings.json or --sandbox` | [Provider documentation](https://antigravity.google/docs/agent-settings) |
+
+### Distribution
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Configuration Distribution | full | Versioned plugins can bundle skills, MCP servers, agents, rules, and hooks. Validate locally with agy plugin validate and distribute through a GitHub repository or the Antigravity Marketplace. | `plugin.json or .antigravity-plugin/plugin.json in the plugin directory` | [Provider documentation](https://antigravity.google/docs/build-plugins) |
+
+### Verification & Observability
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Verification / Evals | partial | PostToolUse command hooks can run linters and capture diagnostics. The hooks guide does not document a dedicated eval runner. | `PostToolUse in .agents/hooks.json or ~/.gemini/config/hooks.json` | [Provider documentation](https://antigravity.google/docs/hooks) |
 

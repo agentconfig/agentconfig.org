@@ -369,3 +369,55 @@ Coverage: 13 primitives tracked — 9 full, 3 partial, 1 DIY/manual. 13 of 13 ci
 |-----------|---------|-----------------|----------|--------|
 | Verification / Evals | partial | An Early Access Stop hook can run checks and block submission. It does not run for chat-type tasks, and the hooks guide does not describe a dedicated eval runner. | `hooks.Stop in ~/.junie/config.json or a file passed with --config-location` | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
 
+## Google Antigravity
+
+Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
+
+### Instructions
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Persistent Instructions | full | Antigravity loads plain Markdown instructions without frontmatter from the workspace and its parents up to the repository root. Discovered rules are cumulative. | `AGENTS.md or GEMINI.md, directly in those directories or under their .agents/` | [Provider documentation](https://antigravity.google/docs/rules) |
+| User Scope Instructions | full | Standalone global rule files are always active across projects. Modular global rules require YAML frontmatter. | `AGENTS.md or GEMINI.md in ~/.gemini/ or ~/.gemini/config/; modular rules: ~/.gemini/config/rules/*.md` | [Provider documentation](https://antigravity.google/docs/rules) |
+| Directory / Path Scope Instructions | full | Use trigger: glob and a globs list in rule frontmatter for file-pattern activation. Editing files below the workspace does not discover rules from those subfolders. | `.agents/rules/*.md (legacy: .agent/rules/*.md)` | [Provider documentation](https://antigravity.google/docs/rules) |
+
+### Procedures
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Skills / Workflows | full | Antigravity loads reusable SKILL.md instructions on demand. In the App, skills can also be invoked as /<skill-name>. | `.agents/skills/<name>/SKILL.md (legacy: .agent/skills/); global: ~/.gemini/config/skills/<name>/SKILL.md (IDE legacy: ~/.gemini/antigravity/skills/)` | [Provider documentation](https://antigravity.google/docs/skills) |
+| Slash Commands | full | Reusable skills can be invoked as /<skill-name> in the App. The interactive CLI automatically turns defined skills into slash commands. | `.agents/skills/<name>/SKILL.md (legacy: .agent/skills/); global: ~/.gemini/config/skills/<name>/SKILL.md` | [Provider documentation](https://antigravity.google/docs/skills) |
+
+### Tools & Context
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Tool Integrations (MCP) | full | Named mcpServers entries use command for local stdio or serverUrl (also url) for remote Streamable HTTP. | `.agents/mcp_config.json; global: ~/.gemini/config/mcp_config.json` | [Provider documentation](https://antigravity.google/docs/mcp) |
+
+### Delegation
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Agent Mode | full | Antigravity CLI execution modes control how the agent edits files and runs commands. Plan mode analyzes the codebase and outlines a plan before edits. | `agentMode in ~/.gemini/antigravity-cli/settings.json; /config or --mode` | [Provider documentation](https://antigravity.google/docs/agent-settings) |
+| Custom Agents | full | Define custom agents with specialized system instructions and tool permissions. Use /agents in the CLI to select an agent or monitor background subagents. | `.agents/agents/<name>/agent.md; global: ~/.gemini/config/agents/<name>/agent.md` | [Provider documentation](https://antigravity.google/docs/cli-commands-agents) |
+
+### Control & Approval
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Permissions & Guardrails | full | In the App, allow, deny, and ask rules take precedence over the permission preset. In the CLI, toolPermission configures the baseline tool approval policy outside auto mode and supports strict and always-proceed overrides. | `App Permission Preset; toolPermission in ~/.gemini/antigravity-cli/settings.json` | [Provider documentation](https://antigravity.google/docs/agent-settings) |
+| Lifecycle Hooks | full | Configure shell commands for lifecycle events such as PreToolUse, PostToolUse, and Stop. Commands receive event context as JSON on stdin. | `.agents/hooks.json; global: ~/.gemini/config/hooks.json; plugin: hooks.json at the plugin root` | [Provider documentation](https://antigravity.google/docs/hooks) |
+| Runtime Sandbox | full | The CLI terminal sandbox isolates agent shell commands at the OS level. Where available, it is enabled automatically in auto mode and off by default in other modes. | `enableTerminalSandbox in ~/.gemini/antigravity-cli/settings.json or --sandbox` | [Provider documentation](https://antigravity.google/docs/agent-settings) |
+
+### Distribution
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Configuration Distribution | full | Versioned plugins can bundle skills, MCP servers, agents, rules, and hooks. Validate locally with agy plugin validate and distribute through a GitHub repository or the Antigravity Marketplace. | `plugin.json or .antigravity-plugin/plugin.json in the plugin directory` | [Provider documentation](https://antigravity.google/docs/build-plugins) |
+
+### Verification & Observability
+
+| Primitive | Support | Implementation | Location | Source |
+|-----------|---------|-----------------|----------|--------|
+| Verification / Evals | partial | PostToolUse command hooks can run linters and capture diagnostics. The hooks guide does not document a dedicated eval runner. | `PostToolUse in .agents/hooks.json or ~/.gemini/config/hooks.json` | [Provider documentation](https://antigravity.google/docs/hooks) |
+
