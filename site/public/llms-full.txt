@@ -369,7 +369,7 @@ Execution boundaries that constrain what agent actions can do.
 
 | Provider | Implementation | Location | Support | Source |
 |----------|---------------|----------|---------|--------|
-| GitHub Copilot | Policy and execution constraints in agent runtime and org settings | `Organization or repository Settings > Copilot > Internet access` | partial | [Provider documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall) |
+| GitHub Copilot | Copilot CLI provides a local session sandbox managed with /sandbox; grant extra paths in ~/.copilot/settings.json under sandbox.userPolicy.filesystem.readonlyPaths or sandbox.userPolicy.filesystem.readwritePaths, and when the sandbox is enabled, command hooks follow the same sandbox policy rules as agent shell commands. Copilot in the cloud can run in a cloud sandbox, a GitHub Actions runner, or a remote custom environment; the cloud agent firewall still controls internet access. | `Copilot CLI /sandbox; sandbox.userPolicy in ~/.copilot/settings.json; cloud sandbox or Actions environment for cloud sessions` | full | [Provider documentation](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) |
 | Claude Code | Sandboxing and command allow/deny controls | `.claude/settings.json, .claude/settings.local.json, ~/.claude/settings.json` | full | [Provider documentation](https://code.claude.com/docs/en/settings) |
 | Cursor | Run modes with sandboxing, plus allow/deny permissions | `Settings > Agents > Approvals & Execution, permissions.json, sandbox.json` | full | [Provider documentation](https://cursor.com/docs/agent/security/run-modes) |
 | OpenAI Codex | Sandbox modes plus approval policies | `~/.codex/config.toml, .codex/config.toml, requirements.toml` | full | [Provider documentation](https://developers.openai.com/codex/config-file/config-reference) |
@@ -466,7 +466,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 | Custom Agents | ✓ Agent definition files | ✓ Custom subagents with roles and tool permissions | ✓ Subagents with model selection and context isolation | ✓ Subagent definitions with model selection and delegation |
 | Permissions & Guardrails | ✓ Org policies and tool permissions | ✓ Allow/deny lists with pattern matching and sandbox | ✓ Approvals, .cursorignore, LLM safety controls, and security hooks | ✓ Sandbox modes, approval policies, and admin-enforced requirements |
 | Lifecycle Hooks | ✓ Lifecycle hooks for Copilot CLI and cloud agent | ✓ Lifecycle hooks configured in shared project settings | ✓ Session, execution, and file operation hooks | ✓ Lifecycle hooks (session, subagent, prompt, tool, compaction events) via hooks.json or config.toml |
-| Runtime Sandbox | ◐ Policy and execution constraints in agent runtime and org settings | ✓ Sandboxing and command allow/deny controls | ✓ Run modes with sandboxing, plus allow/deny permissions | ✓ Sandbox modes plus approval policies |
+| Runtime Sandbox | ✓ Copilot CLI provides a local session sandbox managed with /sandbox; grant extra paths in ~/.copilot/settings.json under sandbox.userPolicy.filesystem.readonlyPaths or sandbox.userPolicy.filesystem.readwritePaths, and when the sandbox is enabled, command hooks follow the same sandbox policy rules as agent shell commands. Copilot in the cloud can run in a cloud sandbox, a GitHub Actions runner, or a remote custom environment; the cloud agent firewall still controls internet access. | ✓ Sandboxing and command allow/deny controls | ✓ Run modes with sandboxing, plus allow/deny permissions | ✓ Sandbox modes plus approval policies |
 | Configuration Distribution | ✓ Plugins and marketplaces with Agent Plugins support | ✓ Plugins and marketplaces with user, project, and local installation scopes | ✓ Agent Plugins and Cursor Plugins installed from marketplaces | ✓ Plugins and repo or personal marketplace sources shared with ChatGPT |
 | Verification / Evals | ✓ An agentStop command hook can return decision: "block" when the main agent finishes a turn to force another turn. | ✓ Run tests/lint via Bash tool with hooks | ✓ A stop hook can return followup_message when the agent finishes to send it another message and keep it working. | ✓ A Stop hook can tell Codex to continue the turn. |
 
@@ -483,7 +483,7 @@ Support matrix comparing GitHub Copilot, Claude Code, Cursor, and OpenAI Codex:
 - Custom Agents: `.github/agents/*.agent.md`
 - Permissions & Guardrails: `Organization or repository Settings > Copilot > Internet access`
 - Lifecycle Hooks: `.github/hooks/*.json, ~/.copilot/hooks/*.json`
-- Runtime Sandbox: `Organization or repository Settings > Copilot > Internet access`
+- Runtime Sandbox: `Copilot CLI /sandbox; sandbox.userPolicy in ~/.copilot/settings.json; cloud sandbox or Actions environment for cloud sessions`
 - Configuration Distribution: `copilot plugin ..., /plugin`
 - Verification / Evals: `.github/hooks/*.json (personal CLI default on macOS and Linux: ~/.copilot/hooks/*.json)`
 
@@ -3022,7 +3022,7 @@ can never drift apart.
 
 ## GitHub Copilot
 
-Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -3058,7 +3058,7 @@ Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 c
 |-----------|---------|-----------------|----------|--------|
 | Permissions & Guardrails | full | Org policies and tool permissions | `Organization or repository Settings > Copilot > Internet access` | [Provider documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall) |
 | Lifecycle Hooks | full | Lifecycle hooks for Copilot CLI and cloud agent | `.github/hooks/*.json, ~/.copilot/hooks/*.json` | [Provider documentation](https://docs.github.com/en/copilot/reference/hooks-reference) |
-| Runtime Sandbox | partial | Policy and execution constraints in agent runtime and org settings | `Organization or repository Settings > Copilot > Internet access` | [Provider documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall) |
+| Runtime Sandbox | full | Copilot CLI provides a local session sandbox managed with /sandbox; grant extra paths in ~/.copilot/settings.json under sandbox.userPolicy.filesystem.readonlyPaths or sandbox.userPolicy.filesystem.readwritePaths, and when the sandbox is enabled, command hooks follow the same sandbox policy rules as agent shell commands. Copilot in the cloud can run in a cloud sandbox, a GitHub Actions runner, or a remote custom environment; the cloud agent firewall still controls internet access. | `Copilot CLI /sandbox; sandbox.userPolicy in ~/.copilot/settings.json; cloud sandbox or Actions environment for cloud sessions` | [Provider documentation](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) |
 
 ### Distribution
 

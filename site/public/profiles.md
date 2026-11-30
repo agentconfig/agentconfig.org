@@ -7,7 +7,7 @@ can never drift apart.
 
 ## GitHub Copilot
 
-Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -43,7 +43,7 @@ Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 c
 |-----------|---------|-----------------|----------|--------|
 | Permissions & Guardrails | full | Org policies and tool permissions | `Organization or repository Settings > Copilot > Internet access` | [Provider documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall) |
 | Lifecycle Hooks | full | Lifecycle hooks for Copilot CLI and cloud agent | `.github/hooks/*.json, ~/.copilot/hooks/*.json` | [Provider documentation](https://docs.github.com/en/copilot/reference/hooks-reference) |
-| Runtime Sandbox | partial | Policy and execution constraints in agent runtime and org settings | `Organization or repository Settings > Copilot > Internet access` | [Provider documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall) |
+| Runtime Sandbox | full | Copilot CLI provides a local session sandbox managed with /sandbox; grant extra paths in ~/.copilot/settings.json under sandbox.userPolicy.filesystem.readonlyPaths or sandbox.userPolicy.filesystem.readwritePaths, and when the sandbox is enabled, command hooks follow the same sandbox policy rules as agent shell commands. Copilot in the cloud can run in a cloud sandbox, a GitHub Actions runner, or a remote custom environment; the cloud agent firewall still controls internet access. | `Copilot CLI /sandbox; sandbox.userPolicy in ~/.copilot/settings.json; cloud sandbox or Actions environment for cloud sessions` | [Provider documentation](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) |
 
 ### Distribution
 
