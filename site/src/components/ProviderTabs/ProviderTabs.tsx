@@ -7,7 +7,7 @@ import {
   writeProviderSelection,
 } from '@/lib/providerSelection'
 
-export type ProviderTone = 'copilot' | 'claude' | 'cursor' | 'codex'
+export type ProviderTone = 'copilot' | 'claude' | 'cursor' | 'codex' | 'gemini' | 'opencode' | 'junie' | 'antigravity'
 
 export interface ProviderTab {
   readonly id: string
@@ -40,6 +40,22 @@ const toneClasses: Record<ProviderTone, { active: string; panel: string }> = {
   codex: {
     active: 'border-emerald-500 bg-emerald-100 text-emerald-950 dark:border-emerald-400 dark:bg-emerald-950/50 dark:text-emerald-100',
     panel: 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900 dark:bg-emerald-950/20',
+  },
+  gemini: {
+    active: 'border-sky-500 bg-sky-100 text-sky-950 dark:border-sky-400 dark:bg-sky-950/50 dark:text-sky-100',
+    panel: 'border-sky-200 bg-sky-50/70 dark:border-sky-900 dark:bg-sky-950/20',
+  },
+  opencode: {
+    active: 'border-rose-500 bg-rose-100 text-rose-950 dark:border-rose-400 dark:bg-rose-950/50 dark:text-rose-100',
+    panel: 'border-rose-200 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/20',
+  },
+  junie: {
+    active: 'border-fuchsia-500 bg-fuchsia-100 text-fuchsia-950 dark:border-fuchsia-400 dark:bg-fuchsia-950/50 dark:text-fuchsia-100',
+    panel: 'border-fuchsia-200 bg-fuchsia-50/70 dark:border-fuchsia-900 dark:bg-fuchsia-950/20',
+  },
+  antigravity: {
+    active: 'border-indigo-500 bg-indigo-100 text-indigo-950 dark:border-indigo-400 dark:bg-indigo-950/50 dark:text-indigo-100',
+    panel: 'border-indigo-200 bg-indigo-50/70 dark:border-indigo-900 dark:bg-indigo-950/20',
   },
 }
 

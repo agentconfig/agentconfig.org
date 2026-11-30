@@ -10,7 +10,7 @@ This file provides a table of contents. For complete content, see /llms-full.txt
 
 - [Homepage](https://agentconfig.org/): AI primitives reference, interactive file tree, provider comparison matrix
 - [Skills Tutorial](https://agentconfig.org/skills): How to create agent skills following the agentskills.io specification
-- [Agent Instructions](https://agentconfig.org/agents): Project instruction files and provider-specific locations for GitHub Copilot, Claude Code, Cursor, and OpenAI Codex
+- [Agent Instructions](https://agentconfig.org/agents): Project instruction files and provider-specific locations for GitHub Copilot, Claude Code, Cursor, OpenAI Codex, Gemini CLI, OpenCode, JetBrains Junie, and Google Antigravity
 - [Hooks Tutorial](https://agentconfig.org/hooks): Design, test, and map lifecycle hooks across provider runtimes
 - [MCP Tool Integrations](https://agentconfig.org/mcp): Connect AI assistants to external tools via Model Context Protocol
 - [Install & Share](https://agentconfig.org/install): Package, review, install, pin, update, audit, and remove agent configuration

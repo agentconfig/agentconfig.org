@@ -18,19 +18,11 @@ export interface ProviderSupport {
   sourceUrl?: string
 }
 
-export interface ComparisonRow {
+export interface ComparisonRow extends Record<Provider, ProviderSupport> {
   /** Primitive ID (matches primitives.ts) */
   primitiveId: string
   /** Primitive display name */
   primitiveName: string
-  /** GitHub Copilot implementation */
-  copilot: ProviderSupport
-  /** Claude Code implementation */
-  claude: ProviderSupport
-  /** Cursor implementation */
-  cursor: ProviderSupport
-  /** OpenAI Codex implementation */
-  codex: ProviderSupport
 }
 
 function buildProviderSupport(primitiveId: string, provider: Provider): ProviderSupport {
@@ -60,6 +52,10 @@ export const comparisonData: ComparisonRow[] = primitives.map((primitive) => ({
   claude: buildProviderSupport(primitive.id, 'claude'),
   cursor: buildProviderSupport(primitive.id, 'cursor'),
   codex: buildProviderSupport(primitive.id, 'codex'),
+  gemini: buildProviderSupport(primitive.id, 'gemini'),
+  opencode: buildProviderSupport(primitive.id, 'opencode'),
+  junie: buildProviderSupport(primitive.id, 'junie'),
+  antigravity: buildProviderSupport(primitive.id, 'antigravity'),
 }))
 
 export const supportLevelLabels: Record<SupportLevel, string> = {

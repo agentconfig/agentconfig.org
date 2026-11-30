@@ -61,6 +61,58 @@ claude mcp list
 url = "https://api.githubcopilot.com/mcp/"
 ```
 
+**Gemini CLI — `.gemini/settings.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
+**OpenCode — `opencode.json`:**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/"
+      }
+    }
+  }
+}
+```
+
+**JetBrains Junie — `.junie/mcp/mcp.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
+**Google Antigravity — `.agents/mcp_config.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 2. What is MCP?
 
 The Model Context Protocol (MCP) is an open standard that connects AI applications
@@ -240,6 +292,58 @@ claude mcp list
 url = "https://api.githubcopilot.com/mcp/"
 ```
 
+**Gemini CLI — `.gemini/settings.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
+**OpenCode — `opencode.json`:**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/"
+      }
+    }
+  }
+}
+```
+
+**JetBrains Junie — `.junie/mcp/mcp.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
+**Google Antigravity — `.agents/mcp_config.json`:**
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
+```
+
 ### 6. Configuration Scopes
 
 MCP servers can be configured at different levels—personal, project, or organization-wide.
@@ -282,6 +386,42 @@ MCP servers can be configured at different levels—personal, project, or organi
 
 [Official OpenAI Codex documentation](https://developers.openai.com/codex/extend/mcp)
 
+**Gemini CLI:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Project | `.gemini/settings.json` | This project only |
+| User | `~/.gemini/settings.json` | All sessions for the current user |
+
+[Official Gemini CLI documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md)
+
+**OpenCode:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Project | `opencode.json(c) or .opencode/opencode.json(c)` | Project configuration |
+| User | `~/.config/opencode/opencode.json(c)` | All projects for the current user |
+
+[Official OpenCode documentation](https://opencode.ai/docs/mcp-servers/)
+
+**JetBrains Junie:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Project | `.junie/mcp/mcp.json` | This project (shareable with the team) |
+| User | `~/.junie/mcp/mcp.json` | You only (all projects) |
+
+[Official JetBrains Junie documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html)
+
+**Google Antigravity:**
+
+| Scope | Location | Visibility |
+|-------|----------|------------|
+| Workspace | `.agents/mcp_config.json` | This workspace only |
+| Global | `~/.gemini/config/mcp_config.json` | All projects for the current user |
+
+[Official Google Antigravity documentation](https://antigravity.google/docs/mcp)
+
 ### 7. Check Your Provider Details
 
 | Provider | Implementation | Documented location | Support | Source |
@@ -290,6 +430,10 @@ MCP servers can be configured at different levels—personal, project, or organi
 | Claude Code | MCP servers and tool calling | .mcp.json or ~/.claude.json | full | [Provider documentation](https://code.claude.com/docs/en/mcp) |
 | Cursor | MCP servers with stdio, SSE, and Streamable HTTP transports | .cursor/mcp.json, ~/.cursor/mcp.json | full | [Provider documentation](https://cursor.com/docs/context/mcp) |
 | OpenAI Codex | MCP servers with stdio and Streamable HTTP transports | ~/.codex/config.toml, .codex/config.toml | full | [Provider documentation](https://developers.openai.com/codex/extend/mcp) |
+| Gemini CLI | Named mcpServers entries use command for stdio, url for SSE, or httpUrl for Streamable HTTP. | .gemini/settings.json, ~/.gemini/settings.json | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md) |
+| OpenCode | Named mcp.servers entries configure local stdio or remote Streamable HTTP servers. Remote servers use OAuth by default. | mcp.servers in opencode.json(c) | full | [Provider documentation](https://opencode.ai/docs/mcp-servers/) |
+| JetBrains Junie | Junie CLI and the standalone IDE plugin share the mcpServers JSON format. Use command for a local stdio server or url for a remote HTTP(S) server. | .junie/mcp/mcp.json; user: ~/.junie/mcp/mcp.json | full | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-mcp-configuration.html) |
+| Google Antigravity | Named mcpServers entries use command for local stdio or serverUrl (also url) for remote Streamable HTTP. | .agents/mcp_config.json; global: ~/.gemini/config/mcp_config.json | full | [Provider documentation](https://antigravity.google/docs/mcp) |
 
 ### 8. Security Considerations
 

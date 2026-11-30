@@ -4,6 +4,7 @@ import { Hero } from '@/components/Hero'
 import { Section } from '@/components/Section'
 import { FileTreeSection } from '@/components/FileTree'
 import { PrimitiveCardsSection } from '@/components/PrimitiveCards'
+import { StandardsSection } from '@/components/StandardsSection'
 import { ProviderComparisonSection } from '@/components/ProviderComparison'
 import { ScopeModelSection } from '@/components/ScopeModel'
 import { ProviderStarter } from '@/components/GuidePage'
@@ -46,9 +47,17 @@ export function App(): VNode {
       </Section>
 
       <Section
+        id="standards"
+        title="Shared Standards"
+        description="Start with the open standards most agents already read, then use the comparison below to see where each provider differs."
+      >
+        <StandardsSection />
+      </Section>
+
+      <Section
         id="comparison"
         title="Provider Comparison"
-        description="Compare how primitives are implemented across GitHub Copilot, Claude Code, Cursor, and OpenAI Codex."
+        description="Compare how primitives are implemented across GitHub Copilot, Claude Code, Cursor, OpenAI Codex, Gemini CLI, OpenCode, JetBrains Junie, and Google Antigravity."
       >
         <ProviderComparisonSection />
       </Section>
