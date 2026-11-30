@@ -14,4 +14,5 @@ export const providers: ProviderMeta[] = [
   { id: 'gemini', name: 'Gemini CLI', icon: '♊' },
   { id: 'opencode', name: 'OpenCode', icon: '🧩' },
   { id: 'junie', name: 'JetBrains Junie', icon: '🟣' },
+  { id: 'antigravity', name: 'Google Antigravity', icon: '🪐' },
 ]

@@ -62,6 +62,11 @@ Add only Claude-specific guidance here.`,
     language: 'markdown',
     code: sharedAgentsExample,
   },
+  antigravity: {
+    filename: 'AGENTS.md',
+    language: 'markdown',
+    code: sharedAgentsExample,
+  },
 } satisfies Record<Provider, StarterExample>
 
 const sharedSkillExample = `---
@@ -109,6 +114,11 @@ export const skillStarterExamples = {
   },
   junie: {
     filename: '.junie/skills/explain-failure/SKILL.md',
+    language: 'markdown',
+    code: sharedSkillExample,
+  },
+  antigravity: {
+    filename: '.agents/skills/explain-failure/SKILL.md',
     language: 'markdown',
     code: sharedSkillExample,
   },
@@ -183,6 +193,17 @@ url = "https://api.githubcopilot.com/mcp/"`,
   "mcpServers": {
     "github": {
       "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}`,
+  },
+  antigravity: {
+    filename: '.agents/mcp_config.json',
+    language: 'json',
+    code: `{
+  "mcpServers": {
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/"
     }
   }
 }`,

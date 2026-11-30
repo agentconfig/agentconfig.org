@@ -1,4 +1,4 @@
-export type Provider = 'copilot' | 'claude' | 'cursor' | 'codex' | 'gemini' | 'opencode' | 'junie'
+export type Provider = 'copilot' | 'claude' | 'cursor' | 'codex' | 'gemini' | 'opencode' | 'junie' | 'antigravity'
 
 export interface FileNode {
   /** Unique identifier for the node */
@@ -35,8 +35,9 @@ import { codexGlobalTree, codexTree } from './fileTrees/codex'
 import { geminiGlobalTree, geminiTree } from './fileTrees/gemini'
 import { opencodeGlobalTree, opencodeTree } from './fileTrees/opencode'
 import { junieGlobalTree, junieTree } from './fileTrees/junie'
+import { antigravityGlobalTree, antigravityTree } from './fileTrees/antigravity'
 
-export { copilotGlobalTree, copilotTree, claudeTree, claudeGlobalTree, cursorTree, cursorGlobalTree, codexTree, codexGlobalTree, geminiTree, geminiGlobalTree, opencodeTree, opencodeGlobalTree, junieTree, junieGlobalTree }
+export { copilotGlobalTree, copilotTree, claudeTree, claudeGlobalTree, cursorTree, cursorGlobalTree, codexTree, codexGlobalTree, geminiTree, geminiGlobalTree, opencodeTree, opencodeGlobalTree, junieTree, junieGlobalTree, antigravityTree, antigravityGlobalTree }
 
 export const trees: Record<Provider, FileNode> = {
   copilot: copilotTree,
@@ -46,6 +47,7 @@ export const trees: Record<Provider, FileNode> = {
   gemini: geminiTree,
   opencode: opencodeTree,
   junie: junieTree,
+  antigravity: antigravityTree,
 }
 
 export const globalTrees: Record<Provider, FileNode> = {
@@ -56,4 +58,5 @@ export const globalTrees: Record<Provider, FileNode> = {
   gemini: geminiGlobalTree,
   opencode: opencodeGlobalTree,
   junie: junieGlobalTree,
+  antigravity: antigravityGlobalTree,
 }

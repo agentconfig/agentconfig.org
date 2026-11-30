@@ -8,6 +8,7 @@ const providerNames: Readonly<Record<Provider, string>> = {
   gemini: 'Gemini CLI',
   opencode: 'OpenCode',
   junie: 'JetBrains Junie',
+  antigravity: 'Google Antigravity',
 }
 
 const mcpPrimitive = primitives.find((primitive) => primitive.id === 'tool-integrations')
