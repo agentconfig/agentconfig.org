@@ -708,10 +708,10 @@ export const primitives: Primitive[] = [
       },
       {
         provider: 'gemini',
-        implementation: 'A BeforeTool command hook can deny a tool call and return a reason.',
-        location: 'hooks in .gemini/settings.json',
+        implementation: 'general.defaultApprovalMode sets the tool approval mode (default, auto_edit, or plan); tools.core restricts built-in tools to an allowlist, tools.allowed lets named tools skip confirmation, tools.confirmationRequired always asks for confirmation for named tools, and tools.exclude hides named tools from discovery. Use policyPaths to load policy files; a BeforeTool command hook can still deny a tool call and return a reason.',
+        location: 'general.defaultApprovalMode and tools.* in .gemini/settings.json; policyPaths; hooks',
         support: 'full',
-        sourceUrl: 'https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md',
+        sourceUrl: 'https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md',
       },
       {
         provider: 'opencode',
