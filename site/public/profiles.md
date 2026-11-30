@@ -178,7 +178,7 @@ Coverage: 13 primitives tracked — 13 full, 0 partial, 0 DIY/manual. 13 of 13 c
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
 | Skills / Workflows | full | Skill modules following agentskills.io specification | `.agents/skills/<name>/SKILL.md (repo scope, up to repo root); personal: ~/.agents/skills; admin: /etc/codex/skills` | [Provider documentation](https://developers.openai.com/codex/build-skills) |
-| Slash Commands | full | Built-in / commands for session control | `Codex CLI /permissions command` | [Provider documentation](https://developers.openai.com/codex/cli) |
+| Slash Commands | full | Author reusable procedures as Agent Skills in .agents/skills/<name>/SKILL.md (personal: ~/.agents/skills) and invoke them explicitly with $<name> or let Codex select them implicitly by matching the task to the skill description; for quick reuse, the TUI can save up to ten prompts or slash commands in tui.presets.<digit>.input in ~/.codex/config.toml, shown by /presets. | `.agents/skills/<name>/SKILL.md (invoke with $<name>); tui.presets in ~/.codex/config.toml` | [Provider documentation](https://developers.openai.com/codex/skills) |
 
 ### Tools & Context
 

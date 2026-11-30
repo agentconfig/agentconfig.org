@@ -1,6 +1,6 @@
 # agentconfig.org
 
-> A reference site for configuring AI coding assistants like GitHub Copilot, Claude Code, Cursor, OpenAI Codex, Gemini CLI, OpenCode, JetBrains Junie, and Google Antigravity.
+> A reference site for configuring AI coding assistants like GitHub Copilot, Claude Code, Cursor, and OpenAI Codex.
 > Covers 13 AI primitives, a scope model, provider comparison, config file locations, and tutorials for
 > skills, agent instructions, lifecycle hooks, and MCP tool integrations.
 
