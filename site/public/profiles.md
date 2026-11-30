@@ -267,7 +267,7 @@ Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 c
 
 ## OpenCode
 
-Coverage: 13 primitives tracked — 11 full, 1 partial, 1 DIY/manual. 13 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -315,7 +315,7 @@ Coverage: 13 primitives tracked — 11 full, 1 partial, 1 DIY/manual. 13 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Verification / Evals | diy | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| Verification / Evals | partial | A server plugin can inspect tool results and failures with an execute.after tool hook and prompt the session again with ctx.session.prompt. No dedicated end-of-turn hook is documented. | `Server plugin: ctx.tool.hook("execute.after") and ctx.session.prompt` | [Provider documentation](https://opencode.ai/docs/build/plugins/server) |
 
 ## JetBrains Junie
 

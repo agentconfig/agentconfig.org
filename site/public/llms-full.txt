@@ -442,7 +442,7 @@ Checks that validate AI outputs before shipping.
 | Cursor | A stop hook can return followup_message when the agent finishes to send it another message and keep it working. | `.cursor/hooks.json` | full | [Provider documentation](https://cursor.com/docs/hooks) |
 | OpenAI Codex | A Stop hook can tell Codex to continue the turn. | `.codex/hooks.json (trusted project); user default on macOS and Linux: ~/.codex/hooks.json; or inline under [hooks] in config.toml` | full | [Provider documentation](https://learn.chatgpt.com/docs/hooks) |
 | gemini | An AfterAgent command hook can check the final response and trigger a retry if required content is missing. | `hooks.AfterAgent in .gemini/settings.json` | full | [Provider documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/writing-hooks.md) |
-| opencode | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | diy | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| opencode | A server plugin can inspect tool results and failures with an execute.after tool hook and prompt the session again with ctx.session.prompt. No dedicated end-of-turn hook is documented. | `Server plugin: ctx.tool.hook("execute.after") and ctx.session.prompt` | partial | [Provider documentation](https://opencode.ai/docs/build/plugins/server) |
 | junie | An Early Access Stop hook can run checks and block submission. It does not run for chat-type tasks, and the hooks guide does not describe a dedicated eval runner. | `hooks.Stop in ~/.junie/config.json or a file passed with --config-location` | partial | [Provider documentation](https://www.jetbrains.com/help/junie/junie-cli-hooks.html) |
 | antigravity | PostToolUse command hooks can run linters and capture diagnostics. The hooks guide does not document a dedicated eval runner. | `PostToolUse in .agents/hooks.json or ~/.gemini/config/hooks.json` | partial | [Provider documentation](https://antigravity.google/docs/hooks) |
 
@@ -3282,7 +3282,7 @@ Coverage: 13 primitives tracked — 12 full, 1 partial, 0 DIY/manual. 13 of 13 c
 
 ## OpenCode
 
-Coverage: 13 primitives tracked — 11 full, 1 partial, 1 DIY/manual. 13 of 13 cited to provider documentation.
+Coverage: 13 primitives tracked — 11 full, 2 partial, 0 DIY/manual. 13 of 13 cited to provider documentation.
 
 ### Instructions
 
@@ -3330,7 +3330,7 @@ Coverage: 13 primitives tracked — 11 full, 1 partial, 1 DIY/manual. 13 of 13 c
 
 | Primitive | Support | Implementation | Location | Source |
 |-----------|---------|-----------------|----------|--------|
-| Verification / Evals | diy | No dedicated eval runner is documented in the instructions guide. Use AGENTS.md to tell the agent which project checks to run. | `AGENTS.md (verification instructions)` | [Provider documentation](https://opencode.ai/docs/instructions/) |
+| Verification / Evals | partial | A server plugin can inspect tool results and failures with an execute.after tool hook and prompt the session again with ctx.session.prompt. No dedicated end-of-turn hook is documented. | `Server plugin: ctx.tool.hook("execute.after") and ctx.session.prompt` | [Provider documentation](https://opencode.ai/docs/build/plugins/server) |
 
 ## JetBrains Junie
 
